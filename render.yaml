@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: twiggy-genie-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci --include=dev
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.16.0
+      - key: JWT_SECRET
+        generateValue: true
+      - key: MONGODB_URI
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: GROQ_MODEL
+        value: openai/gpt-oss-20b
+      - key: WEB_ORIGIN
+        sync: false
+      - key: TRUST_PROXY
+        value: "true"
+      - key: ENABLE_EVAL_TOKEN
+        value: "false"
