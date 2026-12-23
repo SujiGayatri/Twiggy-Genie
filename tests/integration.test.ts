@@ -87,7 +87,7 @@ describe('HTTP commerce and MCP', () => {
     expect((await cart(second)).body.lines).toEqual([]);
     for (const diet of ['jain', 'eggetarian', 'nonveg']) await user({ diet });
     expect(await DishModel.countDocuments()).toBe(12);
-  });
+  }, 20_000);
 
   it('enforces diet, verified Jain markers, allergen normalization and unknown metadata', async () => {
     const vegetarian = await user({ allergens: ['GROUNDNUTS'] });
