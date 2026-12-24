@@ -18,6 +18,8 @@ Set `EVAL_IDS` to comma-separated IDs or ranges, `EVAL_RESUME=true` to skip IDs 
 
 Use `EVAL_REPORT_ONLY=true` to regenerate the summary from an existing checkpoint without making provider requests. The success rate uses the latest completed attempt for each distinct source ID.
 
+To rerun the submission audit without changing the committed baseline, use `$env:EVAL_IDS='5,15,29'` and `$env:EVAL_OUTPUT_PATH='evaluation/official-audit-local.json'` in PowerShell, then run `npm run eval:official`. The two missing-preview cases still cause a nonzero strict-rubric exit. The supplemental alternative audit records whether the suggestions fit the entire quantity and leave the cart unchanged.
+
 ## Custom manifest runner
 
 Run this against a dedicated API/database with `ENABLE_EVAL_TOKEN=true`, a seeded official catalog and a Groq API key configured on the server. Leave evaluation-token creation disabled on public deployments.

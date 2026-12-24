@@ -84,4 +84,36 @@ The integration suite uses Supertest, the official MCP client, local Streamable 
 
 ## Deployment
 
-Import `render.yaml` into Render and set the MongoDB URI, exact frontend origin and Groq key. Seed the same database from a trusted local environment. In Vercel, import this repo as a Vite project, use Node 22, and set `VITE_API_URL` to the Render HTTPS API origin. Redeploy the frontend after changing the build-time URL. Use an Atlas deployment your Render service can reach. Check `/health`, log in, run a Genie search, then verify preview and approval with a simulated order. The repo includes configuration for the free Render plan. No deployment or billing changes were performed.
+Deploy these steps only after the repository owner approves publishing the code and deploying the two services.
+
+### 1. GitHub
+
+1. Create an empty private repository on GitHub. Keep `.env` local and confirm that Git ignores it.
+2. From the project root, add the GitHub remote and publish the current commit to `main`. If `origin` already points to the intended repository, skip the remote-add command.
+
+```powershell
+git status --short
+git check-ignore .env
+git remote add origin https://github.com/YOUR-ACCOUNT/YOUR-REPOSITORY.git
+git push -u origin HEAD:main
+```
+
+### 2. Render and Atlas
+
+1. In Render, choose **New → Blueprint**, connect the GitHub repository, and select `main` and `render.yaml`. The API build is `npm ci --include=dev`, the start command is `npm start`, and the health path is `/health`.
+2. Set `MONGODB_URI` to the Atlas application connection string with the target database name, `GROQ_API_KEY` to the server key, and `WEB_ORIGIN` to the intended Vercel HTTPS origin without a trailing slash. The Blueprint generates `JWT_SECRET` and sets `NODE_ENV=production`, `TRUST_PROXY=true` and `ENABLE_EVAL_TOKEN=false`. Use the Render-provided `PORT`. A production instance with evaluation tokens enabled fails startup. [Render Web Services](https://render.com/docs/web-services)
+3. In the Render service, open **Connect → Outbound**. Add the listed CIDRs to the Atlas project's **Network Access** list and allow the trusted machine used to seed. Give the Atlas database user access to the selected database, including index creation. [Render outbound IPs](https://render.com/docs/outbound-ip-addresses) · [Atlas driver connection](https://www.mongodb.com/docs/atlas/driver-connection/)
+4. From a trusted terminal, set `MONGODB_URI` in the local ignored `.env` to that same target. Run `npm ci` and `npm run seed`. Expect 120 restaurants and 3,000 dishes. Seeding is an explicit step and can be safely repeated.
+5. Deploy or restart the Render service after allowlisting. Verify `https://YOUR-API.onrender.com/health` returns HTTP 200. The readiness check pings MongoDB. If startup reports a timeout, check the Atlas access list, cluster status, SRV resolution and outbound network access. [Atlas connection troubleshooting](https://www.mongodb.com/docs/atlas/troubleshoot-connection/)
+
+### 3. Vercel
+
+1. In Vercel, choose **Add New → Project**, import the same repository, and choose the repo root and Vite framework. Set Node.js to 22.x and production branch to `main`. `vercel.json` sets the install command to `npm ci --include=dev`, build command to `npm run build`, and output directory to `dist`.
+2. Set the **Production** variable `VITE_API_URL` to `https://YOUR-API.onrender.com` with no API path, then deploy. Vite includes this value in the browser bundle at build time. Keep the Groq key, Atlas URI and JWT secret on Render. [Vite on Vercel](https://vercel.com/docs/frameworks/frontend/vite)
+3. Set Render `WEB_ORIGIN` to the exact final Vercel HTTPS origin and redeploy Render if the final name differs. Changing `VITE_API_URL` requires a new Vercel build. Preview deployments use different origins and need a separate API configured for those origins. [Vercel environment variables](https://vercel.com/docs/environment-variables)
+
+### 4. Public smoke checks
+
+1. Open the Vercel UI, create a test account, sign in and set one of the six supported cities. Send a Genie chat request and verify the browser receives `text/event-stream` from the Render API. Review and confirm a simulated order. Render serves the authenticated SSE directly. The static frontend uses the public API origin. [Render streaming support](https://render.com/hosting/apis)
+2. Connect an official MCP SDK client or Inspector to `https://YOUR-API.onrender.com/mcp` using Streamable HTTP and the test account's bearer token from `POST /api/login`. List all eight tools and call `view_cart`. Check that unauthenticated access returns 401. Use the loopback evaluation-token instructions above for assessment runs.
+3. Confirm Render can reach Atlas after a cold start and that the Vercel origin alone is allowed by browser CORS. Cloud reachability, streaming through the hosted proxy and Atlas access from Render require the authorized deployment to verify.

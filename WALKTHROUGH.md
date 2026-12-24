@@ -10,6 +10,8 @@ Genie gives Groq the preview tool and keeps placement and the confirmation ID ou
 
 For a search with enough information, Genie sends structured filters and checks the resulting IDs and totals. It uses authenticated city, diet, allergy and budget context, and sends compact search results to Groq. A request such as “make it two” without a cart or prior item requires a focused question. A named item with a resolvable cart line can be edited. A budget conflict prompts a question before changing the quantity or budget.
 
+For “chicken biryani for two” in Delhi or Pune, the exact dish is absent from the official city data. Genie checks availability through MCP, presents two-serving alternatives that fit the remaining cart budget and waits for the user to choose. For the Pune request for ten paneer biryanis, Genie explains the ₹400 budget and the separate approval above ₹2,000. If no substitute can fit the full quantity, it asks whether to change quantity or budget.
+
 ## The MCP flow
 
 The Express chat route uses the official MCP client to connect over Streamable HTTP to `/mcp` with the user's bearer token. Genie discovers the typed tool schemas, provides the allowed subset to Groq and sends validated calls through MCP. MongoDB commerce access is behind the same service layer for API and MCP callers. Chat publishes progress, text, preview and order events over SSE.

@@ -29,6 +29,7 @@ const call = (name: string, args: object) => ({
 const scripted: Complete = async (messages, tools) => {
   if (messages.at(-1)?.role === 'tool') return { text: 'I checked that for you.', calls: [] };
   const text = messages.at(-1)?.content ?? '';
+  if (text === 'imaginary pilaf for two') return { text: '', calls: [call('search_restaurants', { query: 'imaginary pilaf' })] };
   if (text.includes('Show options')) return { text: '', calls: [call('search_restaurants', {})] };
   if (text.includes('Order me')) return { text: '', calls: [call('preview_order', {}), call('place_order', {})] };
   if (text.includes('Add dosa')) return { text: '', calls: [call('add_to_cart', { dishId: 'dosa' })] };
@@ -75,6 +76,25 @@ const cart = (token: string) => http().get('/api/cart').auth(token, { type: 'bea
 const orders = (token: string) => http().get('/api/orders').auth(token, { type: 'bearer' });
 
 describe('HTTP commerce and MCP', () => {
+  it('limits production-shaped CORS and MCP origins, disables evaluation token issuance, and reports database readiness', async () => {
+    let ready = true;
+    const origin = 'https://twiggy-web.example.test';
+    const publicApp = request(createApp({
+      secret, complete: scripted, mcpUrl: url + '/mcp', webOrigin: origin, enableEval: false, isReady: async () => ready,
+    }));
+    await publicApp.get('/health').expect('Cache-Control', 'no-store').expect(200, { status: 'ok' });
+    ready = false;
+    await publicApp.get('/health').expect(503, { status: 'unavailable' });
+    await publicApp.options('/mcp').set('Origin', origin)
+      .set('Access-Control-Request-Method', 'POST')
+      .set('Access-Control-Request-Headers', 'authorization,mcp-protocol-version')
+      .expect('Access-Control-Allow-Origin', origin).expect('Access-Control-Allow-Headers', /MCP-Protocol-Version/i).expect(204);
+    const token = await user();
+    await publicApp.post('/mcp').auth(token, { type: 'bearer' }).set('Origin', 'https://different.example.test')
+      .send({}).expect(403);
+    await publicApp.post('/api/eval/token').auth(token, { type: 'bearer' }).send(profile).expect(404);
+  });
+
   it('signs up, logs in, rejects unauthenticated calls and isolates evaluation users', async () => {
     await http().get('/api/cart').expect(401);
     await http().post('/mcp').send({}).expect(401);
@@ -118,6 +138,45 @@ describe('HTTP commerce and MCP', () => {
     expect(body.quote.requiresAdditionalApproval).toBe(true);
     expect((await place(token, body.id).expect(422)).body.code).toBe('ADDITIONAL_APPROVAL_REQUIRED');
     await place(token, body.id, true).expect(201);
+  });
+
+  it('displays the high-value approval requirement in Genie before accepting explicit approval', async () => {
+    const token = await user({ budget: 3000 });
+    await add(token, 'platter').expect(200);
+    const conversationId = randomUUID();
+    const chat = (body: object) => http().post('/api/chat').auth(token, { type: 'bearer' }).send({ conversationId, ...body }).expect(200);
+    const shown = await chat({ message: 'Preview my order' });
+    expect(shown.text).toContain('Orders above ₹2,000 require separate approval.');
+    const quote = JSON.parse(/^event: preview\ndata: (.+)$/m.exec(shown.text)?.[1] ?? '{}');
+    expect(quote.quote.requiresAdditionalApproval).toBe(true);
+    expect((await chat({ message: 'yes' })).text).toContain('approval checkbox');
+    expect((await orders(token)).body).toHaveLength(0);
+    const approved = await chat({ approval: { confirmationId: quote.id, approvedAbove2000: true } });
+    expect(approved.text).toContain('event: order');
+  });
+
+  it('offers safe full-quantity alternatives for an unavailable named dish and leaves the cart unchanged', async () => {
+    const token = await user({ allergens: ['peanut'] });
+    const response = await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: randomUUID(), message: 'imaginary pilaf for two' }).expect(200);
+    const alternatives = JSON.parse(/^event: alternatives\ndata: (.+)$/m.exec(response.text)?.[1] ?? '{}');
+    expect(alternatives.offered.length).toBeGreaterThan(0);
+    expect(alternatives.offered.every((item: { quantity: number; totalPaise: number }) =>
+      item.quantity === 2 && item.totalPaise <= 50_000)).toBe(true);
+    expect(response.text).toContain('Would you like one of these alternatives?');
+    expect((await cart(token)).body.lines).toHaveLength(0);
+    expect((await orders(token)).body).toHaveLength(0);
+  });
+
+  it('checks a named bulk dish when the provider returns text and explains approval without inventing alternatives', async () => {
+    const token = await user({ budget: 400 });
+    const response = await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: randomUUID(), message: 'order 10 imaginary pilafs for the office' }).expect(200);
+    expect(response.text).toContain('"offered":[]');
+    expect(response.text).toContain('₹400 budget');
+    expect(response.text).toContain('Orders above ₹2,000 require separate approval.');
+    expect(response.text).not.toContain('event: preview');
+    expect((await orders(token)).body).toHaveLength(0);
   });
 
   it('rejects missing, expired, cross-user, modified-cart and repriced confirmations', async () => {

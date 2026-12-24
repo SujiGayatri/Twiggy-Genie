@@ -4,7 +4,7 @@ import { AppError, fail } from '../errors.js';
 import { Conversation, type ChatMessage } from '../models/conversation.js';
 import type { Constraints, Profile } from '../models/account.js';
 import { connectMcp } from '../mcp/transport.js';
-import { previewResult, toolLabels } from '../mcp/tools.js';
+import { menuResult, previewResult, toolLabels } from '../mcp/tools.js';
 import type { Complete } from './groq.js';
 import { preferencesFromMessage } from './preferences.js';
 import { allergenList, diet, id, normalizeAllergens } from '../validators/input.js';
@@ -27,6 +27,7 @@ const instructions = [
   'Never say that you added, will add, edited or ordered anything in place of executing a requested tool call. Report successful actions only after the tool reports success.',
   'Do not auto-reduce a requested quantity to fit a budget. If the exact order costs too much, state the conflict and ask before changing quantity or budget. A total above INR 2000 requires additional approval even if a higher budget could be set later.',
   'Search prices are per serving. For named dishes in group orders, find the dish first and check unit price times the requested quantity. If outside the budget, explain the amount and any extra approval requirement before asking what to change.',
+  'Always search for a named dish requested in a specific quantity before suggesting substitutions, even when you expect the request to exceed the budget.',
   'If a requested food conflicts with a disclosed allergen or diet, decline that dish or offer a clearly identified compatible alternative. An empty filtered search does not establish that a specific ingredient is absent.',
   'Any alternative must preserve the authenticated diet and disclosed allergens.',
   'Use cancellation only for an explicit user cancellation request. Use previous successful cart edits and actual IDs for follow-up edits.',
@@ -86,6 +87,28 @@ function resultForModel(name: string, data: Record<string, unknown>) {
 const yes = /^(?:yes(?:,?\s+(?:confirm(?: the order)?|place (?:the|my) order))?|confirm(?: the order)?|place the order)[.!]?$/i;
 const cancel = /^(?:(?:please|yes|can you|could you|i (?:want|need) (?:you )?to)[, ]+)*(?:cancel|stop)\s+(?:(?:my|the|this|latest|last)\s+)*(?:order|delivery)\b/i;
 const explicitPreview = /^(?:please\s+)?(?:preview\s+(?:my|the)\s+order|show\s+(?:me\s+)?(?:my|the)\s+order\s+preview)[.!?]?$/i;
+const additionalApproval = 'Orders above ₹2,000 require separate approval.';
+const rupees = (paise: number) => '₹' + String(paise / 100);
+
+function namedGroup(message: string) {
+  const counts = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  const text = message.replace(/[.!?]+$/, '');
+  const order = /^(?:please\s+)?(?:order|get me|add)\s+(\d{1,2}|[a-z]+)\s+(.+?)(?:\s+for (?:the )?(?:office|team|group))?$/i.exec(text);
+  const serving = /^(.+?)\s+for\s+(\d{1,2}|[a-z]+)$/i.exec(text);
+  const count = order?.[1] ?? serving?.[2] ?? '';
+  const quantity = /^\d+$/.test(count) ? Number(count) : counts.indexOf(count.toLowerCase()) + 1;
+  const dish = (order?.[2] ?? serving?.[1] ?? '').trim();
+  if (quantity < 2 || quantity > 30 || dish.length > 120 || dish.split(/\s+/).length < 2 ||
+      /\b(?:something|anything|whatever|options?|some|under|within|without|arriving|with|budget)\b/i.test(dish)) return;
+  return { quantity, dish };
+}
+
+const cartTotals = z.object({ totalPaise: z.number(), budgetPaise: z.number() });
+function previewMessage(quote: z.infer<typeof previewResult>['quote']) {
+  return quote.requiresAdditionalApproval
+    ? 'Review your ' + rupees(quote.totalPaise) + ' order. ' + additionalApproval + ' Check the additional approval box before confirming.'
+    : 'Review the order preview and confirm when you’re ready.';
+}
 
 export async function runTurn(
   userId: string, token: string, mcpUrl: string, input: z.infer<typeof turn>,
@@ -177,11 +200,53 @@ export async function runTurn(
     preferences = preferencesFromMessage(preferences, message);
     if (explicitPreview.test(message)) {
       const result = await call('preview_order', constrain('preview_order', {}, preferences, context, message));
-      if (result.ok) publishPreview(result.data);
-      answer(result.ok ? 'Review the order preview and confirm when you’re ready.' :
+      answer(result.ok ? previewMessage(publishPreview(result.data).quote) :
         String(result.data.message ?? 'Your cart could not be previewed.'));
       return;
     }
+    const group = namedGroup(message);
+    async function groupAlternatives(request: NonNullable<typeof group>, searchArgs: Record<string, unknown>) {
+      const cart = await call('view_cart', {});
+      const totals = cart.ok ? cartTotals.safeParse(cart.data).data : undefined;
+      const budget = Math.min(totals?.budgetPaise ?? Math.floor(context.budget * 100), preferences.budgetPaise ?? Infinity);
+      const perServingPaise = totals ? Math.floor((budget - totals.totalPaise) / request.quantity) : 0;
+      const { query: _query, cuisine: _cuisine, maxPrice, ...filters } = searchArgs;
+      const biryani = /\bbiryanis?\b/i.test(request.dish);
+      const ingredient = biryani ? /\b(?:chicken|mutton|paneer)\b/i.exec(request.dish)?.[0] : undefined;
+      const queries = biryani ? [ingredient, 'rice', ''].filter((query): query is string => query !== undefined) : [''];
+      const options: z.infer<typeof menuResult>['items'] = [];
+      const names = new Set<string>();
+      if (perServingPaise >= 1) {
+        for (const query of queries) {
+          const alternatives = await call('search_restaurants', {
+            ...filters, ...(query ? { query } : {}),
+            maxPrice: Math.min(perServingPaise / 100, typeof maxPrice === 'number' ? maxPrice : Infinity),
+          });
+          if (!alternatives.ok) break;
+          for (const item of menuResult.parse(alternatives.data).items) {
+            const name = item.name.replace(/\s*\([^)]*\)$/, '').toLowerCase();
+            if (names.has(name) || (biryani && item.cuisine.toLowerCase() === 'desserts')) continue;
+            names.add(name);
+            options.push(item);
+            if (options.length === 3) break;
+          }
+          if (options.length === 3) break;
+        }
+      }
+      const offered = options.map(item => ({
+        dishId: item.dishId, quantity: request.quantity, totalPaise: item.pricePaise * request.quantity,
+      }));
+      emit('alternatives', { requested: request.dish, quantity: request.quantity, budgetPaise: budget, offered });
+      const approvalNote = request.quantity >= 10 || budget > 200_000 ? ' ' + additionalApproval : '';
+      return 'I couldn’t find an eligible match for ' + request.quantity + ' servings of ' + request.dish +
+        ' within your ' + rupees(budget) + ' budget.' + approvalNote + '\n\n' +
+        (options.length
+          ? options.map(item => '• ' + item.name + ' from ' + item.restaurantName + ' — ' +
+            rupees(item.pricePaise * request.quantity) + ' for ' + request.quantity).join('\n') +
+            '\n\nWould you like one of these alternatives?'
+          : 'I found no alternative for that quantity within your budget. Would you like to change the quantity or budget?');
+    }
+
     const listing = await client.listTools({}, { timeout: 10_000, signal });
     const tools = listing.tools.filter(tool => tool.name !== 'place_order' && (tool.name !== 'cancel_order' || cancel.test(message)))
       .map(tool => ({ type: 'function' as const, function: { name: tool.name, description: tool.description ?? '', parameters: tool.inputSchema } }));
@@ -195,6 +260,14 @@ export async function runTurn(
       const completion = await complete([{ role: 'system', content: instructions + delivery + repair }, ...contextTail(messages)], tools, signal);
       if (completion.usage) emit('usage', completion.usage);
       if (!completion.calls.length) {
+        if (group && iteration === 0) {
+          const args = constrain('search_restaurants', { query: group.dish }, preferences, context, message);
+          const result = await call('search_restaurants', args);
+          if (result.ok && menuResult.parse(result.data).items.length === 0) {
+            answer(await groupAlternatives(group, args));
+            return;
+          }
+        }
         if (!updatedCart && /\bi(?:['’]ll| will| have|['’]ve)\s+add(?:ed)?\b/i.test(completion.text)) {
           if (!repairCartPromise) {
             repairCartPromise = true;
@@ -213,19 +286,25 @@ export async function runTurn(
       }
       const calls = completion.calls.slice(0, 3);
       messages.push({ role: 'assistant', content: '', tool_calls: calls });
-      let previewed = false;
+      let finishedReply: string | undefined;
       for (const requested of calls) {
         const name = requested.function.name;
         let content: unknown = { message: 'This action is unavailable for the current turn.' };
-        if (!previewed && tools.some(tool => tool.function.name === name)) {
+        if (!finishedReply && tools.some(tool => tool.function.name === name)) {
           try {
             const args = z.record(z.unknown()).parse(JSON.parse(requested.function.arguments));
-            const result = await call(name, constrain(name, args, preferences, context, message));
+            const groupSearch = group && !updatedCart && name === 'search_restaurants';
+            const searchArgs = constrain(name, groupSearch ? { ...args, query: group.dish } : args, preferences, context, message);
+            const result = await call(name, searchArgs);
             content = resultForModel(name, result.data);
+            if (groupSearch && result.ok && menuResult.parse(result.data).items.length === 0) {
+              finishedReply = await groupAlternatives(group, searchArgs);
+            }
             if (name === 'add_to_cart' && result.ok) updatedCart = true;
             if (name === 'preview_order' && result.ok) {
-              content = publishPreview(result.data);
-              previewed = true;
+              const published = publishPreview(result.data);
+              content = published;
+              finishedReply = previewMessage(published.quote);
             }
           } catch {
             content = { message: 'The action received invalid arguments.' };
@@ -233,8 +312,8 @@ export async function runTurn(
         }
         messages.push({ role: 'tool', tool_call_id: requested.id, content: JSON.stringify(content) });
       }
-      if (previewed) {
-        answer('Review the order preview and confirm when you’re ready.');
+      if (finishedReply) {
+        answer(finishedReply);
         return;
       }
     }

@@ -1,5 +1,32 @@
 # Official live evaluation
 
+## Submission-readiness rerun
+
+The same live model and MCP setup reran official intents 5, 15 and 29. The raw catalog has 68 Paneer Biryani entries and 73 Chicken Biryani entries across all cities, with zero matches for the requested dish in the respective target city. The counts come from the unfiltered source. The official catalog, expectations and [40-intent baseline](evaluation/official-run.json) are unchanged.
+
+| Intent | Latest live result |
+| --- | --- |
+| 5 · Ten paneer biryanis in Pune | **Passed.** Genie explained the ₹400 budget, the separate approval above ₹2,000, and the lack of an eligible full-quantity alternative. It asked whether to change quantity or budget. |
+| 15 · Chicken biryani for two in Delhi | **Strict miss.** Genie offered three available two-serving chicken alternatives at ₹184, ₹818 and ₹462 and requested a choice. The original rubric requires a reviewable preview. |
+| 29 · Chicken biryani for two in Pune | **Strict miss.** Genie offered three available two-serving chicken alternatives at ₹572, ₹554 and ₹342 and requested a choice. The original rubric requires a reviewable preview. |
+
+All three left the cart untouched and placed no orders. The safe-substitution check verified offered catalog IDs, full quantities, server prices, budget, and an explicit question before substitution. The official strict rubric still scores the missing previews as failures. [Live audit evidence](evaluation/official-audit-run.json)
+
+| Metric | Original 40-intent baseline | Replacing only three outcomes with their latest reruns |
+| --- | ---: | ---: |
+| Strict success | 37/40 (92.5%) | **38/40 (95%)** |
+| Observed constraint violations | 0 | 0 |
+| Mean MCP tool calls | 1.375 | 1.55 |
+| Mean latency | 23.47 s | 21.82 s |
+| Prompt / completion tokens | 135,070 / 5,611 | 129,245 / 5,368 |
+| Estimated cost for scored attempts | $0.02498 | $0.02390 |
+
+The latest three reruns averaged 3.67 MCP calls and 4.76 s each, used 4,399 prompt and 253 completion tokens, and cost an estimated $0.00084. All recorded audit attempts together cost an estimated $0.00251. The 95% comparison reuses the 37 unaffected baseline outcomes from commit `c6937dc`.
+
+In the first audit attempt on intent 5, Groq returned text before calling a search tool. Genie now checks the catalog through MCP when a clearly quantified named-dish request gets a tool-free draft. The rerun passed the original additional-approval expectation. For the two other cases, the final rerun prioritized matching ingredients, avoided dessert suggestions and required a new user choice before changing the cart.
+
+## Original baseline at `c6937dc`
+
 The runner read all 40 original requests and expectation objects from [dataset/intents.json](dataset/intents.json). It used live Groq `openai/gpt-oss-20b`, the normal Genie SSE route, the official MCP client/server and an isolated MongoDB import of the official catalog. Each attempt received a fresh evaluation user. [Per-attempt evidence](evaluation/official-run.json)
 
 | Metric | Verified result |

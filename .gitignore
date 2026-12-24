@@ -7,4 +7,6 @@ coverage/
 evaluation/live-results.json
 evaluation/official-results.json
 evaluation/official-live-results.json
+evaluation/official-audit-local.json
+evaluation/official-audit-local.json.tmp
 evaluation/official*results.json.tmp

@@ -12,6 +12,7 @@ const item = z.object({
   pricePaise: z.number(), etaMinutes: z.number().nullable(), restaurantId: z.string(),
   restaurantName: z.string(), rating: z.number(), city: z.string(), distanceKm: z.number().nullable(),
 });
+export const menuResult = z.object({ items: z.array(item) });
 const summary = z.object({
   lines: z.array(z.object({
     dishId: z.string(), quantity: z.number(), name: z.string(), restaurantId: z.string(), unitPaise: z.number(),
@@ -54,10 +55,9 @@ export function makeServer(userId: string) {
     });
   }
 
-  const menu = z.object({ items: z.array(item) });
-  register('search_restaurants', 'Find eligible dishes with restaurant information. Monetary input is INR and returned prices are paise.', search, menu,
+  register('search_restaurants', 'Find eligible dishes with restaurant information. Monetary input is INR and returned prices are paise.', search, menuResult,
     async (args, user) => ({ items: await findMenu(user, args) }));
-  register('get_menu', 'List eligible menu items for a restaurant ID. Optional filters match restaurant search.', search.extend({ restaurantId: id }), menu,
+  register('get_menu', 'List eligible menu items for a restaurant ID. Optional filters match restaurant search.', search.extend({ restaurantId: id }), menuResult,
     async ({ restaurantId, ...args }, user) => ({ items: await findMenu(user, args, restaurantId) }));
   register('add_to_cart', 'Edit an authenticated cart. add increments quantity (default one), set replaces quantity, remove deletes the line. Optional diet, allergens and maxBudget only narrow eligibility.', edit, summary,
     (args, user) => editCart(user, args));

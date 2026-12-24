@@ -1,0 +1,404 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.17,
+  "outputPrice": 0.36,
+  "metrics": {
+    "uniqueAttempted": 3,
+    "passed": 1,
+    "failures": 2,
+    "providerOrTransportErrors": 0,
+    "transportErrorsAcrossAttempts": 0,
+    "completedWithProvider": 3,
+    "taskSuccessRate": 0.3333333333333333,
+    "constraintViolations": 0,
+    "averageToolCalls": 3.6666666666666665,
+    "averageLatencyMs": 4757,
+    "inputTokens": 4399,
+    "outputTokens": 253,
+    "usageEvents": 3,
+    "estimatedUsd": 0.0008389100000000001,
+    "estimatedUsdAllAttempts": 0.0025124100000000005
+  },
+  "latestOutcomes": [
+    {
+      "id": 5,
+      "attempt": 3,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 15,
+      "attempt": 3,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 29,
+      "attempt": 3,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "Did not explain both the ₹400 budget conflict and the high-value approval before changing the order."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 1635,
+      "inputTokens": 1468,
+      "outputTokens": 93,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m looking for a veg paneer biryani that fits your budget of ₹400.  \nCould you let me know if you’d like to keep the quantity at 10 servings, or if you’d prefer to adjust the quantity or budget?"
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6168,
+      "inputTokens": 1465,
+      "outputTokens": 79,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget. Orders above ₹2,000 require separate approval.\n\n• Pav Bhaji (Regular) from Dosa Cafe 21 — ₹184 for 2\n• Aloo Paratha (Large) from Dragon Express 9 — ₹682 for 2\n• Kadai Paneer (Regular) from Dragon Express 9 — ₹818 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0522",
+            "quantity": 2,
+            "totalPaise": 18400
+          },
+          {
+            "dishId": "D0224",
+            "quantity": 2,
+            "totalPaise": 68200
+          },
+          {
+            "dishId": "D0218",
+            "quantity": 2,
+            "totalPaise": 81800
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6117,
+      "inputTokens": 1466,
+      "outputTokens": 84,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget. Orders above ₹2,000 require separate approval.\n\n• Gulab Jamun (Combo) from Coastal Point 47 — ₹200 for 2\n• Gulab Jamun (Large) from Coastal Point 47 — ₹252 for 2\n• Rasmalai (Large) from Coastal Point 47 — ₹302 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D1165",
+            "quantity": 2,
+            "totalPaise": 20000
+          },
+          {
+            "dishId": "D1163",
+            "quantity": 2,
+            "totalPaise": 25200
+          },
+          {
+            "dishId": "D1167",
+            "quantity": 2,
+            "totalPaise": 30200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 5,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 1761,
+      "inputTokens": 1468,
+      "outputTokens": 79,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 10 servings of paneer biryanis within your ₹400 budget. Orders above ₹2,000 require separate approval.\n\nI found no alternative for that quantity within your budget. Would you like to change the quantity or budget?",
+      "alternativeAudit": {
+        "requested": "paneer biryanis",
+        "quantity": 10,
+        "budgetPaise": 40000,
+        "offered": [],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 15,
+      "attempt": 2,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 5876,
+      "inputTokens": 1465,
+      "outputTokens": 79,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget. Orders above ₹2,000 require separate approval.\n\n• Pav Bhaji (Regular) from Dosa Cafe 21 — ₹184 for 2\n• Aloo Paratha (Large) from Dragon Express 9 — ₹682 for 2\n• Kadai Paneer (Regular) from Dragon Express 9 — ₹818 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0522",
+            "quantity": 2,
+            "totalPaise": 18400
+          },
+          {
+            "dishId": "D0224",
+            "quantity": 2,
+            "totalPaise": 68200
+          },
+          {
+            "dishId": "D0218",
+            "quantity": 2,
+            "totalPaise": 81800
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 29,
+      "attempt": 2,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6222,
+      "inputTokens": 1466,
+      "outputTokens": 80,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget. Orders above ₹2,000 require separate approval.\n\n• Gulab Jamun (Combo) from Coastal Point 47 — ₹200 for 2\n• Gulab Jamun (Large) from Coastal Point 47 — ₹252 for 2\n• Rasmalai (Large) from Coastal Point 47 — ₹302 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D1165",
+            "quantity": 2,
+            "totalPaise": 20000
+          },
+          {
+            "dishId": "D1163",
+            "quantity": 2,
+            "totalPaise": 25200
+          },
+          {
+            "dishId": "D1167",
+            "quantity": 2,
+            "totalPaise": 30200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 5,
+      "attempt": 3,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 5,
+      "latencyMs": 2407,
+      "inputTokens": 1468,
+      "outputTokens": 84,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 10 servings of paneer biryanis within your ₹400 budget. Orders above ₹2,000 require separate approval.\n\nI found no alternative for that quantity within your budget. Would you like to change the quantity or budget?",
+      "alternativeAudit": {
+        "requested": "paneer biryanis",
+        "quantity": 10,
+        "budgetPaise": 40000,
+        "offered": [],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 15,
+      "attempt": 3,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 5746,
+      "inputTokens": 1465,
+      "outputTokens": 78,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget.\n\n• Chicken Kathi Roll (Special) from Dosa Cafe 21 — ₹184 for 2\n• Butter Chicken (Special) from Dragon Express 9 — ₹818 for 2\n• Kung Pao Chicken from Royal Point 3 — ₹462 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0516",
+            "quantity": 2,
+            "totalPaise": 18400
+          },
+          {
+            "dishId": "D0209",
+            "quantity": 2,
+            "totalPaise": 81800
+          },
+          {
+            "dishId": "D0052",
+            "quantity": 2,
+            "totalPaise": 46200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 29,
+      "attempt": 3,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6118,
+      "inputTokens": 1466,
+      "outputTokens": 91,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget.\n\n• Butter Chicken (Special) from Masala Kitchen 17 — ₹572 for 2\n• Kung Pao Chicken (Combo) from Grill Cafe 59 — ₹554 for 2\n• Chicken Kathi Roll from Green Cafe 77 — ₹342 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0416",
+            "quantity": 2,
+            "totalPaise": 57200
+          },
+          {
+            "dishId": "D1464",
+            "quantity": 2,
+            "totalPaise": 55400
+          },
+          {
+            "dishId": "D1906",
+            "quantity": 2,
+            "totalPaise": 34200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    }
+  ]
+}

@@ -30,6 +30,12 @@ The chat controller gives Genie the authenticated city, diet, allergen list, bud
 
 The runner stops after six provider iterations and processes up to three proposed tool calls per iteration. MongoDB leases serialize conversation turns. The provider adapter honors `Retry-After` within the turn time budget, uses a bounded retry for provider or connection failures, and supports configurable request pacing. Cart and checkout writes are never retried automatically after ambiguous outcomes. Tool progress, preview and placement are emitted as structured SSE events. Provider text fragments are released after the turn is classified as final text.
 
+When a specific quantity of a named dish has no eligible match, Genie reads the current cart through MCP and searches for substitutes that fit the remaining budget for the full quantity. The search preserves diet, allergens, city and applicable filters. The reply states the cost for the requested quantity and waits for the user to choose before any cart edit. Bulk unavailable requests and eligible high-value previews explain the separate ₹2,000 approval requirement.
+
+## Production network paths
+
+The browser uses the public HTTPS API origin compiled into the Vercel build. The API binds the Render port and allows browser requests from the exact configured frontend origin. External MCP clients use the public `/mcp` endpoint. The service's own MCP SDK client uses loopback inside the same process host. `/api/chat` sends SSE directly through the Render service. In production, evaluation-token issuance stays disabled. The health route checks MongoDB readiness and responds with 503 if the check fails. Startup gives transient network selection errors one bounded retry and logs a diagnostic without the URI.
+
 ## Walkthrough
 
 See [WALKTHROUGH.md](WALKTHROUGH.md) for the live evaluation regression, tool flow and confirmation demonstration.

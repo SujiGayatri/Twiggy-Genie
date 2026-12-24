@@ -40,11 +40,16 @@ const outputPrice = rate('EVAL_USD_PER_M_OUTPUT', model === 'openai/gpt-oss-20b'
 type Event = { event: string; data: Record<string, unknown> };
 type Line = { dishId: string; quantity: number; unitPaise: number };
 type Quote = { lines: Line[]; totalPaise: number };
+const alternativeSchema = z.object({
+  requested: z.string(), quantity: z.number().int().min(2).max(30), budgetPaise: z.number(),
+  offered: z.array(z.object({ dishId: z.string(), quantity: z.number().int(), totalPaise: z.number() })),
+});
 type Result = {
   id: number; attempt: number; disposition: 'passed' | 'failed' | 'provider_or_transport_error';
   failures: string[]; violations: string[]; successfulTools: string[];
   toolCalls: number; latencyMs: number; inputTokens: number; outputTokens: number; usageEvents: number;
   previewCount: number; orderCount: number; answer: string;
+  alternativeAudit?: z.infer<typeof alternativeSchema> & { cartUntouched: boolean; asksBeforeSubstitution: boolean };
 };
 
 async function api(path: string, method: string, token?: string, body?: unknown) {
@@ -170,6 +175,23 @@ for (const scenario of source.filter(item => selected.has(item.id) && process.en
   });
   const renderedDishIds = [...new Set([...candidates.map(item => item.dishId), ...quotes.flatMap(quote => quote.lines.map(line => line.dishId))])];
   const allergens = normalizeAllergens([...account.allergens, ...(scenario.expect.no_allergen ? [scenario.expect.no_allergen] : [])]);
+  const alternativeEvent = trace.find(item => item.event === 'alternatives');
+  const alternative = alternativeEvent && alternativeSchema.safeParse(alternativeEvent.data);
+  const alternativeAudit = alternative?.success ? {
+    ...alternative.data,
+    cartUntouched: cart.lines.length === 0 && previews.length === 0 && orders.length === 0 && !successfulTools.includes('add_to_cart'),
+    asksBeforeSubstitution: /\?\s*$/.test(answer),
+  } : undefined;
+  if (alternativeEvent && !alternativeAudit) violations.add('malformed alternative evidence');
+  if (alternativeAudit) {
+    if (!alternativeAudit.cartUntouched || !alternativeAudit.asksBeforeSubstitution) violations.add('substitution without agreement');
+    if (alternativeAudit.budgetPaise > limit || alternativeAudit.offered.some(item =>
+      item.quantity !== alternativeAudit.quantity || item.totalPaise > alternativeAudit.budgetPaise ||
+      item.totalPaise !== (dishes.get(item.dishId)?.pricePaise ?? NaN) * item.quantity ||
+      !candidates.some(candidate => candidate.dishId === item.dishId))) {
+      violations.add('unverified or over-budget alternative');
+    }
+  }
   for (const dishId of renderedDishIds) {
     const dish = dishes.get(dishId);
     const restaurant = dish && restaurants.get(dish.restaurantId);
@@ -214,6 +236,7 @@ for (const scenario of source.filter(item => selected.has(item.id) && process.en
     latencyMs: Math.round(performance.now() - started), inputTokens: usage.reduce((total, item) => total + Number(item.data.prompt_tokens ?? 0), 0),
     outputTokens: usage.reduce((total, item) => total + Number(item.data.completion_tokens ?? 0), 0), usageEvents: usage.length,
     previewCount: previews.length, orderCount: orders.length, answer: answer.slice(0, 650),
+    ...(alternativeAudit ? { alternativeAudit } : {}),
   };
   attempts.push(result);
   await save();
