@@ -8,6 +8,7 @@ import { cancelOrder, editCart, loadAccount, placeOrder, previewOrder, quote, tr
 const item = z.object({
   dishId: z.string(), name: z.string(), cuisine: z.string(), kind: z.string(),
   jainVerified: z.boolean(), allergens: z.array(z.string()), spice: z.string(),
+  spiceLevel: z.number().nullable(), dishRating: z.number().nullable(),
   pricePaise: z.number(), etaMinutes: z.number().nullable(), restaurantId: z.string(),
   restaurantName: z.string(), rating: z.number(), city: z.string(), distanceKm: z.number().nullable(),
 });
