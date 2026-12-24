@@ -56,12 +56,13 @@ export async function findMenu(account: AccountData, filters: z.infer<typeof sea
   const diets = [account.profile.diet, ...account.constraints.diets];
   if (filters.diet) diets.push(filters.diet);
   const allergens = [...account.profile.allergens, ...account.constraints.allergens, ...filters.allergens ?? []];
+  const query = filters.query?.replace(/\bbiryanis\b/gi, 'biryani');
   return dishes.flatMap(({ data: dish }) => {
     const restaurant = eligible.get(dish.restaurantId)!;
     if (!compatible(dish, diets, allergens) || dish.pricePaise > max || dish.pricePaise < (filters.minPrice ?? 0) * 100 ||
       (filters.spice && dish.spice !== filters.spice) ||
       !(includes(dish.cuisine, filters.cuisine) || restaurant.cuisines.some(value => includes(value, filters.cuisine))) ||
-      !includes([dish.name, dish.cuisine, restaurant.name, ...restaurant.cuisines, dish.id, restaurant.id].join(' '), filters.query)) return [];
+      !includes([dish.name, dish.cuisine, restaurant.name, ...restaurant.cuisines, dish.id, restaurant.id].join(' '), query)) return [];
     const km = distance(account.profile.location, restaurant.location);
     const item = summarize(dish, restaurant, km);
     if ((filters.maxDistanceKm && km! > filters.maxDistanceKm) ||

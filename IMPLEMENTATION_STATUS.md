@@ -1,14 +1,15 @@
 # Implementation status
 
-The initial workspace and attachments contain no assessment dataset. The fixture contract in this project is provisional. Official field mapping, Jain interpretation, and evaluation against the supplied expected outcomes require the assessment files.
-
-| Phase | Status |
+| Requirement | Verification |
 | --- | --- |
-| 1 · Data and structure | Modular workspace and idempotent demo import implemented. Official JSON/CSV import and field mapping are blocked on the source. |
-| 2 · Commerce | Signup, login, JWT, profile, evaluation tokens, search/menu, ETA, cart, price calculation, orders and simulator implemented and integration-tested. |
-| 3 · MCP | Authenticated Streamable HTTP tools with input/output schemas, verified through the official SDK and MCP Inspector CLI over local HTTP. |
-| 4 · Guardrails | Fixture tests cover diet, allergens, Jain verification, closed restaurants, budgets, ownership, high-value approval, preview expiry/replay, repricing, cart mutation and duplicate prevention. |
-| 5 · Genie | Groq adapter, bounded MCP agent, conversation state and SSE implemented. Scripted provider integration passed. Live Groq behavior requires credentials. |
-| 6 · Frontend | React UI built with auth, profile, chat and trace, cart, preview, timeline and cancellation. Browser smoke passed with the fixture API at desktop and a 390px viewport check. |
-| 7 · Evaluation and tests | Twelve deterministic integration tests passed. Live evaluation runner is ready for mapped source outcomes. Official benchmark metrics are pending. |
-| 8 · Docs and deployment | Setup, architecture, evaluation/report notes and deployment files included. |
+| M1 · Commerce and official data | Official JSON and CSV matched. Two imports into configured MongoDB verified 120 restaurants and 3,000 dishes across six cities. Signup, login, JWT, profile, ETA, cart, price calculation and simulator verified. |
+| M2 · Authenticated MCP | Official SDK Streamable HTTP, all eight typed tools, live official menu, cart, preview, checkout, tracking and cancellation verified. |
+| M3 · Checkout guardrails | Verified diet, Jain, egg, allergens, closed restaurants, budget, isolation, high-value approval, invalid/expired/reused confirmations, quote changes and concurrent duplicate prevention. |
+| M4 · Genie | Configured Groq model passed a real tool-call probe. Live official requests exercised search, clarification, shopping and preview through MCP. The scripted test suite remains separate. |
+| M5 · Frontend | Live Chromium smoke passed signup, login, profile, official-catalog shopping, chat preview, explicit approval, tracking, cancellation and mobile viewport verification. |
+| M6 · Official evaluation | All 40 source scenarios completed through live Groq and MCP. The strict rubric passed 37 of 40 with zero observed constraint violations. |
+| Delivery | Setup, architecture, walkthrough and deployment configuration are included. |
+
+The configured Atlas database received the official data and an independent query confirmed 120 restaurants and 3,000 dishes. One Atlas application startup timed out, so live verification ran against isolated local MongoDB seeded from the same source and the real Groq provider.
+
+Final automated verification passed 15 tests and the TypeScript/Vite production build. The Vercel and Render deployment configuration is ready for an authorized deployment. The strict evaluation misses are documented in the evaluation report.

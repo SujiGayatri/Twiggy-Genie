@@ -49,7 +49,12 @@ export async function quote(account: AccountData, cart = account.cart, budget?: 
   });
   const totalPaise = lines.reduce((total, line) => total + line.unitPaise * line.quantity, 0);
   const budgetPaise = Math.min(paise(account.profile.budget), account.constraints.budgetPaise ?? Infinity, budget === undefined ? Infinity : paise(budget));
-  if (enforce && totalPaise > budgetPaise) fail(422, 'BUDGET_EXCEEDED', 'Your cart exceeds the applicable budget.');
+  if (enforce && totalPaise > budgetPaise) {
+    const total = (totalPaise / 100).toFixed(2);
+    const limit = (budgetPaise / 100).toFixed(2);
+    const extra = totalPaise > 200_000 ? ' A total above ₹2,000 also requires additional approval.' : '';
+    fail(422, 'BUDGET_EXCEEDED', 'This cart would cost ₹' + total + ', above the applicable ₹' + limit + ' budget.' + extra);
+  }
   return { lines, totalPaise, budgetPaise, requiresAdditionalApproval: totalPaise > 200_000 };
 }
 

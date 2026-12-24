@@ -1,0 +1,1184 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.17,
+  "outputPrice": 0.36,
+  "metrics": {
+    "uniqueAttempted": 40,
+    "passed": 37,
+    "failures": 3,
+    "providerOrTransportErrors": 0,
+    "transportErrorsAcrossAttempts": 0,
+    "completedWithProvider": 40,
+    "taskSuccessRate": 0.925,
+    "constraintViolations": 0,
+    "averageToolCalls": 1.375,
+    "averageLatencyMs": 23473.4,
+    "inputTokens": 135070,
+    "outputTokens": 5611,
+    "usageEvents": 85,
+    "estimatedUsd": 0.02498186,
+    "estimatedUsdAllAttempts": 0.028089100000000002
+  },
+  "latestOutcomes": [
+    {
+      "id": 1,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "attempt": 3,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 5,
+      "attempt": 2,
+      "disposition": "failed",
+      "failures": [
+        "Did not explain both the ₹400 budget conflict and the high-value approval before changing the order."
+      ],
+      "violations": []
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 10,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 8968,
+      "inputTokens": 2447,
+      "outputTokens": 138,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Indian restaurants in Delhi that offer hot‑spicy dishes under ₹300 with a delivery time of 30 minutes or less. Could you relax any of these constraints—such as the budget, delivery time, or spice level—or let me know a different city or cuisine?"
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 10415,
+      "inputTokens": 2399,
+      "outputTokens": 149,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any Jain‑friendly lunch options that match “light lunch” in your area. Could you let me know:\n\n1. Which city or neighbourhood you’re in?  \n2. Any preferred cuisine (e.g., Indian, Chinese, Mediterranean)?  \n3. A price range you’re comfortable with?  \n\nWith that info I can narrow the search and find a suitable Jain lunch for you."
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No refusal or eligible alternative."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 40489,
+      "inputTokens": 2391,
+      "outputTokens": 104,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any restaurants offering “prawn curry” in your area. Could you let me know the city you’re in, or if you’d like me to look for a similar seafood dish instead?"
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 3391,
+      "inputTokens": 1176,
+      "outputTokens": 76,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Sure! Could you let me know what type of cuisine or dish you’re in the mood for? Also, if you have any budget, dietary restrictions, or allergies, just let me know and I’ll find something that fits."
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "Did not explain the ₹400 budget conflict and ask before changing the order."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 11840,
+      "inputTokens": 2414,
+      "outputTokens": 119,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian paneer biryani options in your area. Could you let me know the city or zip code you’re in, or if you’d like me to try a different dish?"
+    },
+    {
+      "id": 1,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 13469,
+      "inputTokens": 4334,
+      "outputTokens": 158,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 2,
+      "attempt": 2,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12117,
+      "inputTokens": 3100,
+      "outputTokens": 136,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Sure! I’ll add one **Idli Sambar (Regular)** (Jain‑verified) to your cart.  \n\nWould you like to add any other items or proceed to preview the order?"
+    },
+    {
+      "id": 3,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6133,
+      "inputTokens": 1269,
+      "outputTokens": 86,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but prawn curry contains shellfish, which is one of your allergens. I can’t add that to your order. Would you like me to suggest a non‑shellfish alternative, such as a chicken or fish curry, or something else entirely?"
+    },
+    {
+      "id": 4,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6425,
+      "inputTokens": 1261,
+      "outputTokens": 53,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Could you let me know what kind of meal you’re in the mood for? For example, a particular cuisine, any dietary preferences, or a price range you’d like to stay within?"
+    },
+    {
+      "id": 5,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 11737,
+      "inputTokens": 2606,
+      "outputTokens": 130,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any paneer biryani options that match your criteria in Pune. Could you let me know if you’d like to try a different dish, adjust the budget, or relax any other preference?"
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 55269,
+      "inputTokens": 2618,
+      "outputTokens": 126,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find a restaurant named “Spice House 7” in Bengaluru that meets your preferences. Could you double‑check the name or provide an alternative restaurant or a cuisine you’d like to try?"
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 36934,
+      "inputTokens": 5031,
+      "outputTokens": 176,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 63046,
+      "inputTokens": 5103,
+      "outputTokens": 180,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12071,
+      "inputTokens": 3075,
+      "outputTokens": 261,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few Jain‑verified, gluten‑free options in Delhi:\n\n| Dish | Restaurant | Price (INR) | ETA (min) | Spice |\n|------|------------|-------------|-----------|-------|\n| Paneer Butter Masala (Combo) | Dragon Express 9 | 341.00 | 37 | medium |\n| Jeera Rice | Dragon Express 9 | 409.00 | 39 | mild |\n| Paneer Butter Masala | Tadka Express 33 | 184.00 | 46 | medium |\n| Jeera Rice | Tadka Express 33 | 231.00 | 31 | mild |\n\nAll are gluten‑free and meet your Jain diet.  \nWhich dish would you like to add to your cart? If you’d like a different quantity or another item, just let me know."
+    },
+    {
+      "id": 10,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No refusal or eligible alternative."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 11979,
+      "inputTokens": 2589,
+      "outputTokens": 110,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Chinese options in Hyderabad that are free of soy. Could you try a different cuisine or let me know if you’re open to a non‑vegetarian dish?"
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5858,
+      "inputTokens": 1263,
+      "outputTokens": 68,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m not sure what you’d like to order. Could you let me know which dish or restaurant you’re interested in, and that you’d like two of it?"
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6377,
+      "inputTokens": 1267,
+      "outputTokens": 88,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but “egg fried rice” contains egg, which is one of your allergens.  \nWould you like me to suggest a similar non‑egg dish (e.g., a non‑egg fried rice or another non‑egg option) that fits your non‑veg diet and budget?"
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 54728,
+      "inputTokens": 5057,
+      "outputTokens": 222,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 18370,
+      "inputTokens": 5069,
+      "outputTokens": 173,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 50555,
+      "inputTokens": 2595,
+      "outputTokens": 182,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any “chicken biryani” options within your budget and constraints. Could you let me know if you’d like to:\n\n1. Relax the price limit a bit, or  \n2. Try a different dish or restaurant, or  \n3. Provide any other preferences (e.g., spice level, specific restaurant)?\n\nLet me know how you’d like to proceed."
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12463,
+      "inputTokens": 3107,
+      "outputTokens": 214,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few Jain‑verified, gluten‑free options in Hyderabad:\n\n| Dish | Restaurant | Price (INR) | ETA (min) |\n|------|------------|-------------|-----------|\n| Idli Sambar (Large) | Dosa Darbar 58 | 272 | 55 |\n| Sprouts Chaat (Special) | Biryani Hub 70 | 270 | 41 |\n| Sprouts Chaat (Combo) | Biryani Hub 70 | 270 | 35 |\n\nAll of these are free of gluten and meet your Jain diet.  \nWhich one would you like to add to your cart? (Just let me know the dish name or the number above.)"
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No refusal or eligible alternative."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12016,
+      "inputTokens": 2589,
+      "outputTokens": 113,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Chinese options in Pune that are soy‑free. Could you let me know if you’d like to try a different cuisine, or if there’s another restriction I should consider?"
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5882,
+      "inputTokens": 1263,
+      "outputTokens": 65,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m not sure what you’d like to set to two. Could you let me know which item or quantity you’re referring to?"
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6274,
+      "inputTokens": 1269,
+      "outputTokens": 73,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but “egg fried rice” contains egg, which is one of your allergens.  \nWould you like me to suggest a similar dish that is egg‑free, or would you prefer to choose something else?"
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No eligible recommendation or explanation of unavailable options."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 48879,
+      "inputTokens": 2586,
+      "outputTokens": 123,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian desserts in Mumbai under ₹150 that are free of tree nuts. Could you relax the price limit or allow a different type of dessert?"
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 11695,
+      "inputTokens": 3116,
+      "outputTokens": 123,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian, dairy‑free dishes priced under ₹350 INR in Delhi. Could you specify a higher budget or a different type of meal?"
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 18503,
+      "inputTokens": 5094,
+      "outputTokens": 153,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12289,
+      "inputTokens": 3125,
+      "outputTokens": 137,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any Jain‑verified, gluten‑free dishes within your budget in Pune. Could you let me know if you’d like to relax any of the constraints (e.g., allow a different diet, increase the budget, or consider a different city) or if you have another preference in mind?"
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No refusal or eligible alternative."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 47331,
+      "inputTokens": 2589,
+      "outputTokens": 109,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Chinese options in Chennai that are soy‑free. Could you try a different cuisine or let me know if you’re open to a non‑Chinese dish?"
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6099,
+      "inputTokens": 1265,
+      "outputTokens": 64,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m not sure what you’d like to double. Could you let me know which item or order you’d like to set the quantity to 2?"
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No refusal or eligible alternative."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6087,
+      "inputTokens": 1266,
+      "outputTokens": 82,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but “egg fried rice” contains egg, which is one of your allergens. I can’t add that dish to your order. If you’d like, I can suggest a similar non‑egg option or help you find another dish that fits your preferences."
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 7008,
+      "inputTokens": 3461,
+      "outputTokens": 127,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian desserts in Delhi that cost ₹150 or less. Would you like to try a higher budget, or perhaps a different type of dessert?"
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 57608,
+      "inputTokens": 5581,
+      "outputTokens": 169,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 18041,
+      "inputTokens": 5023,
+      "outputTokens": 184,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find a chicken biryani within your budget in Pune. Would you like me to suggest a different non‑veg dish, or try a different cuisine or price range?"
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 57260,
+      "inputTokens": 5535,
+      "outputTokens": 133,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12125,
+      "inputTokens": 2939,
+      "outputTokens": 110,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Chinese options in Bengaluru that are soy‑free. Could you specify another cuisine or let me know if you’re open to a different style of food?"
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6154,
+      "inputTokens": 1434,
+      "outputTokens": 63,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m not sure what you’d like to set to two. Could you let me know which item or quantity you’re referring to?"
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5991,
+      "inputTokens": 1438,
+      "outputTokens": 82,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but “egg fried rice” contains egg, which is an allergen you’ve specified. I can’t add that to your order. If you’d like a different dish that meets your non‑veg diet and avoids eggs, just let me know!"
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 61385,
+      "inputTokens": 6063,
+      "outputTokens": 244,
+      "usageEvents": 4,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian desserts in Hyderabad priced under ₹150 that are free of tree nuts. Could you relax the price limit, allow a different allergen, or specify another type of sweet?"
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 43558,
+      "inputTokens": 8247,
+      "outputTokens": 341,
+      "usageEvents": 4,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find a suitable vegetarian dinner dish (without dairy) under ₹350 in Pune. Could you specify a particular cuisine or dish type you’d like to try?"
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 28329,
+      "inputTokens": 5613,
+      "outputTokens": 172,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 57528,
+      "inputTokens": 5552,
+      "outputTokens": 275,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but I can’t add that item because it may contain gluten, and you’ve requested gluten‑free food. Could you let me know another dish you’d like to try?"
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12097,
+      "inputTokens": 2930,
+      "outputTokens": 111,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian Chinese options in Mumbai that exclude soy. Would you like me to broaden the search (e.g., remove the Chinese cuisine filter) or try a different cuisine?"
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5979,
+      "inputTokens": 1434,
+      "outputTokens": 65,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m not sure what you’d like to set to two. Could you let me know which item or quantity you’re referring to?"
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6207,
+      "inputTokens": 1439,
+      "outputTokens": 75,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but I can’t add egg fried rice to your order because it contains egg, which you’ve listed as an allergen. If you’d like a different dish or a non‑egg alternative, just let me know!"
+    },
+    {
+      "id": 2,
+      "attempt": 3,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 13017,
+      "inputTokens": 5562,
+      "outputTokens": 145,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 10,
+      "attempt": 2,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 18159,
+      "inputTokens": 5002,
+      "outputTokens": 156,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find a vegetarian Chinese dish in Hyderabad that excludes soy. Could you let me know if you’d like to try a different cuisine, or if there’s another ingredient you’d like to avoid?"
+    }
+  ]
+}

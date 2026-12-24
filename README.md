@@ -2,7 +2,7 @@
 
 Twiggy Genie is a food-ordering assessment project with a React frontend, Express API, MongoDB, an authenticated remote MCP server and a Groq-powered assistant. The order lifecycle is simulated.
 
-The supplied workspace contained the assessment brief and no catalog or intent data. The repository includes a labeled Bengaluru demo catalog. The official JSON/CSV mapping, interpretation of the official Jain fields and live 25-intent benchmark are pending the source files and Groq credentials.
+The default catalog is the India AI Open Round 2 dataset in [dataset](dataset/README.md). It contains 120 restaurants and 3,000 dishes across Bengaluru, Mumbai, Delhi, Hyderabad, Chennai and Pune, with 20 restaurants and 500 dishes in each city. The JSON and CSV copies matched field for field. The source also contains 40 official evaluation intents.
 
 ## Run locally
 
@@ -21,9 +21,11 @@ npm run seed
 npm run dev
 ```
 
-Open [the frontend](http://localhost:5173). The API and MCP server run on port 3001 by default. Use Bengaluru for the fixture catalog. The coordinates `12.974, 77.598` demonstrate distance and ETA filtering. Example prompts include “Find something spicy under ₹300,” “Add the plain dosa,” “Make it two,” and “Preview my order.”
+Open [the frontend](http://localhost:5173). The API and MCP server run on port 3001 by default. Choose one of the six official cities in your profile. The coordinates `12.974, 77.598` demonstrate distance and ETA filtering in Bengaluru. Example prompts include “Find something spicy under ₹300,” “Add D0001, the Mysore Masala Dosa from R001,” “Make it two,” and “Preview my order.”
 
-`npm run seed -- path/to/normalized-catalog.json` imports the documented normalized JSON format. Stable source IDs make repeated imports update the same records. Imports do not remove rows. Use a dedicated database when replacing the demo with an assessment catalog.
+`npm run seed` reads the official restaurant and dish JSON, upserts stable IDs and verifies persistent counts by city. The official seed retires matching rows from the original bundled demo, leaving accounts, orders and unrelated catalog IDs alone. Use `npm run seed -- --official path/to/dataset` for the same official file structure at another location. The normalized JSON importer remains available through `npm run seed -- path/to/normalized-catalog.json`. Use `npm run seed -- --demo` only on an isolated test database.
+
+The simulator treats `is_open` as the current restaurant status. The source has no live stock or dish availability field. Allergen and Jain decisions follow the declared source fields. An empty allergen array means none are declared in the dataset.
 
 | Variable | Purpose |
 | --- | --- |
@@ -33,7 +35,8 @@ Open [the frontend](http://localhost:5173). The API and MCP server run on port 3
 | `WEB_ORIGIN` | Exact trusted frontend origin, default `http://localhost:5173`. |
 | `GROQ_API_KEY` | Server-side key used for Genie turns. |
 | `GROQ_MODEL` | Groq tool-calling model, default `openai/gpt-oss-20b`. |
-| `ENABLE_EVAL_TOKEN` | Set to `true` only on an isolated evaluation instance. |
+| `GROQ_MIN_INTERVAL_MS` | Optional spacing between provider requests. Use `6100` for a 10-RPM evaluation plan. |
+| `ENABLE_EVAL_TOKEN` | Set to `true` on an isolated evaluation instance. With this setting the application listens on IPv4 loopback only. |
 | `VITE_API_URL` | Public API origin for deployed frontend builds. Local development uses the Vite proxy. |
 | `TRUST_PROXY` | Set to `true` behind a single trusted proxy such as the configured Render deployment. |
 
@@ -74,10 +77,10 @@ The HTTP commerce API uses the same service implementation. Cart routes are `GET
 ```powershell
 npm test
 npm run build
-npm run eval -- evaluation/official-intents.json
+npm run eval:official
 ```
 
-The integration suite uses Supertest, the official MCP client, local Streamable HTTP, ephemeral MongoDB and scripted model replies. It may download MongoDB on the first run. Set `TEST_MONGODB_URI` to use a MongoDB server where the suite can create and drop a generated test database. See [test results](TEST_REPORT.md), [evaluation results](EVALUATION_REPORT.md) and the [intent manifest format](evaluation/README.md).
+The integration suite uses Supertest, the official MCP client, local Streamable HTTP, ephemeral MongoDB and scripted model replies. It may download MongoDB on the first run. Set `TEST_MONGODB_URI` to use a MongoDB server where the suite can create and drop a generated test database. The official evaluator uses the actual Groq-backed agent, official intent JSON and real MCP calls. See [test results](TEST_REPORT.md), [evaluation results](EVALUATION_REPORT.md), the [evaluation commands](evaluation/README.md) and the [walkthrough](WALKTHROUGH.md).
 
 ## Deployment
 
