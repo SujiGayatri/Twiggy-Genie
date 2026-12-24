@@ -12,7 +12,8 @@
     "start": "tsx server/index.ts",
     "seed": "tsx server/seed.ts",
     "test": "vitest run",
-    "eval": "tsx evaluation/live.ts"
+    "eval": "tsx evaluation/live.ts",
+    "eval:official": "tsx evaluation/official.ts"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.29.0",

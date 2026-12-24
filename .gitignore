@@ -5,3 +5,6 @@ dist/
 !.env.example
 coverage/
 evaluation/live-results.json
+evaluation/official-results.json
+evaluation/official-live-results.json
+evaluation/official-*-results.json.tmp

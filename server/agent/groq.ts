@@ -1,4 +1,6 @@
 import type { ChatMessage } from '../models/conversation.js';
+import { setTimeout as sleep } from 'node:timers/promises';
+import { AppError } from '../errors.js';
 
 export type Tool = { type: 'function'; function: { name: string; description: string; parameters: Record<string, unknown> } };
 export type ToolCall = { id: string; type: 'function'; function: { name: string; arguments: string } };
@@ -10,12 +12,11 @@ export type Completion = {
 };
 export type Complete = (messages: ChatMessage[], tools: Tool[], signal: AbortSignal) => Promise<Completion>;
 
-function pause(signal: AbortSignal) {
-  return new Promise<void>((resolve, reject) => {
-    const abort = () => { clearTimeout(timer); reject(signal.reason); };
-    const timer = setTimeout(() => { signal.removeEventListener('abort', abort); resolve(); }, 750);
-    signal.addEventListener('abort', abort, { once: true });
-  });
+function retryDelay(headers: Headers) {
+  const value = headers.get('retry-after');
+  if (!value) return 1500;
+  const seconds = Number(value);
+  return Number.isFinite(seconds) ? Math.max(0, seconds * 1000) : Math.max(0, Date.parse(value) - Date.now()) || 1500;
 }
 
 type Chunk = {
@@ -68,24 +69,57 @@ async function readCompletion(response: Response): Promise<Completion> {
   return { text: deltas.join(''), deltas, calls: calls.filter(Boolean), usage };
 }
 export function groq(key: string, model: string): Complete {
+  let availableAt = 0;
+  const configuredInterval = Number(process.env.GROQ_MIN_INTERVAL_MS ?? 0);
+  const minimumInterval = Number.isFinite(configuredInterval) ? Math.max(0, configuredInterval) : 0;
   return async (messages, tools, signal) => {
-    if (!key) throw new Error('Provider missing');
+    if (!key) throw new AppError(503, 'GROQ_UNCONFIGURED', 'Live chat needs a Groq API key.');
     for (let attempt = 0; attempt < 2; attempt++) {
       signal.throwIfAborted();
+      const now = Date.now();
+      const reserved = Math.max(availableAt, now);
+      if (reserved - now > 45_000) {
+        throw new AppError(429, 'GROQ_RATE_LIMIT', 'Genie has reached the AI provider limit. Wait a minute and try again.');
+      }
+      availableAt = reserved + minimumInterval;
+      if (reserved > now) await sleep(reserved - now, undefined, { signal });
       const response = await fetch('https://api.groq.com/openai/v1/chat/completions', {
         method: 'POST', headers: { Authorization: 'Bearer ' + key, 'Content-Type': 'application/json' },
         body: JSON.stringify({ model, messages, tools, tool_choice: 'auto', parallel_tool_calls: false, max_completion_tokens: 1200,
           ...(model.startsWith('openai/gpt-oss-') ? { reasoning_effort: 'low' } : {}),
+          temperature: .2,
           stream: true, stream_options: { include_usage: true } }),
         signal: AbortSignal.any([signal, AbortSignal.timeout(15_000)]),
+      }).catch(error => {
+        signal.throwIfAborted();
+        if (attempt === 0) return null;
+        throw error;
       });
-      if (attempt === 0 && (response.status === 429 || response.status >= 500)) {
-        await response.body?.cancel();
-        await pause(signal);
+      if (!response) {
+        await sleep(1500, undefined, { signal });
         continue;
       }
-      if (!response.ok) {
+      const remaining = Number(response.headers.get('x-ratelimit-remaining-tokens') ?? Infinity);
+      if (minimumInterval > 0 && remaining < 2600) {
+        const reset = response.headers.get('x-ratelimit-reset-tokens') ?? '';
+        const parts = /^(?:(\d+)m)?([\d.]+)s$/.exec(reset);
+        const wait = parts ? (Number(parts[1] ?? 0) * 60 + Number(parts[2])) * 1000 : 12_000;
+        availableAt = Math.max(availableAt, Date.now() + Math.min(45_000, wait) + 250);
+      }
+      if (attempt === 0 && (response.status === 429 || response.status >= 500)) {
         await response.body?.cancel();
+        const delay = retryDelay(response.headers);
+        if (response.status === 429) availableAt = Math.max(availableAt, Date.now() + delay + 250);
+        if (delay <= 30_000) {
+          await sleep(delay + 250, undefined, { signal });
+          continue;
+        }
+      }
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => undefined);
+        if (response.status === 429) {
+          throw new AppError(429, 'GROQ_RATE_LIMIT', 'Genie has reached the AI provider limit. Wait a minute and try again.');
+        }
         throw new Error('Provider request failed');
       }
       return readCompletion(response);

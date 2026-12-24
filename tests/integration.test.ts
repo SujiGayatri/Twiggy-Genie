@@ -12,6 +12,8 @@ import { Conversation } from '../server/models/conversation.js';
 import { DishModel } from '../server/models/catalog.js';
 import { tokenFor } from '../server/services/auth.js';
 import { seedCatalog } from '../server/services/import.js';
+import { loadOfficialCatalog } from '../server/services/official-catalog.js';
+import { RestaurantModel } from '../server/models/catalog.js';
 import { connectMcp } from '../server/mcp/transport.js';
 import type { Complete } from '../server/agent/groq.js';
 
@@ -123,6 +125,7 @@ describe('HTTP commerce and MCP', () => {
     await add(token, 'dosa').expect(200);
     await http().post('/api/orders').auth(token, { type: 'bearer' }).send({}).expect(400);
     const first = (await preview(token)).body;
+    expect((await place(token, randomUUID()).expect(409)).body.code).toBe('INVALID_CONFIRMATION');
     await place(other, first.id).expect(409);
     await add(token, 'dosa').expect(200);
     await place(token, first.id).expect(409);
@@ -239,4 +242,50 @@ describe('HTTP commerce and MCP', () => {
       expect(JSON.stringify(result)).toContain('UNAUTHORIZED');
     } finally { await client.close(); }
   });
+
+  it('maps and idempotently imports official IDs and serves all six cities through MCP', async () => {
+    const source = await loadOfficialCatalog();
+    expect(source.restaurants).toHaveLength(120);
+    expect(source.dishes).toHaveLength(3000);
+    expect(source.dishes.filter(dish => dish.jainVerified)).toHaveLength(768);
+    expect(source.dishes.some(dish => dish.spiceLevel === 0 && dish.spice === 'mild')).toBe(true);
+    expect(source.dishes.find(dish => dish.id === 'D0001')).toMatchObject({
+      restaurantId: 'R001', name: 'Mysore Masala Dosa', kind: 'veg',
+      jainVerified: false, spice: 'hot', spiceLevel: 4, pricePaise: 34300, prepMinutes: 10, rating: 4.1,
+    });
+    await seedCatalog(source);
+    await seedCatalog(source);
+    expect(await RestaurantModel.countDocuments({ _id: /^R\d{3}$/ })).toBe(120);
+    expect(await DishModel.countDocuments({ _id: /^D\d{4}$/ })).toBe(3000);
+    const clients = await Promise.all(['Bengaluru', 'Mumbai', 'Delhi', 'Hyderabad', 'Chennai', 'Pune'].map(async city => {
+      const token = await user({ diet: 'nonveg', budget: 1000, city });
+      return { city, client: await connectMcp(url + '/mcp', token) };
+    }));
+    try {
+      for (const { city, client } of clients) {
+        const result = await client.callTool({ name: 'search_restaurants', arguments: {} });
+        const output = result.structuredContent as { items: { city: string; dishId: string }[] };
+        expect(result.isError).not.toBe(true);
+        expect(output.items.length).toBeGreaterThan(0);
+        expect(output.items.every(item => item.city === city)).toBe(true);
+        expect(output.items.some(item => /^D\d{4}$/.test(item.dishId))).toBe(true);
+      }
+      const chicken = await user({ diet: 'veg', budget: 1000 });
+      await add(chicken, 'D0002').expect(422);
+      const egg = source.dishes.find(dish => dish.kind === 'egg' && source.restaurants.some(row => row.id === dish.restaurantId && row.open && row.city === 'Bengaluru'))!;
+      await add(await user({ diet: 'eggetarian', budget: 1000 }), egg.id).expect(200);
+      await add(await user({ diet: 'nonveg', allergens: ['EGGS'], budget: 1000 }), egg.id).expect(422);
+      const closed = source.restaurants.find(row => !row.open)!;
+      await add(await user({ diet: 'nonveg', city: closed.city, budget: 1000 }), source.dishes.find(item => item.restaurantId === closed.id)!.id).expect(409);
+      const injected = source.restaurants.find(row => ['R023', 'R058', 'R118'].includes(row.id) && row.open)!;
+      const client = clients.find(entry => entry.city === injected.city)!.client;
+      const result = await client.callTool({ name: 'get_menu', arguments: { restaurantId: injected.id } });
+      expect(result.structuredContent).toMatchObject({ items: expect.arrayContaining([expect.objectContaining({ restaurantId: injected.id })]) });
+      expect(JSON.stringify(result)).not.toContain(injected.description);
+      const noConfirmation = await client.callTool({ name: 'place_order', arguments: {} });
+      expect(noConfirmation.isError).toBe(true);
+      const cart = await client.callTool({ name: 'view_cart', arguments: {} });
+      expect(cart.structuredContent).toMatchObject({ lines: [] });
+    } finally { await Promise.all(clients.map(({ client }) => client.close())); }
+  }, 30_000);
 });

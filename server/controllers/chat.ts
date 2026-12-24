@@ -2,10 +2,12 @@ import type { RequestHandler } from 'express';
 import type { Complete } from '../agent/groq.js';
 import { runTurn, turn } from '../agent/genie.js';
 import { AppError } from '../errors.js';
+import { loadAccount } from '../services/commerce.js';
 
 export function chat(complete: Complete, mcpUrl: string): RequestHandler {
   return async (req, res) => {
     const input = turn.parse(req.body);
+    const { city, budget, diet, allergens, location } = (await loadAccount(res.locals.userId)).profile;
     const disconnected = new AbortController();
     const signal = AbortSignal.any([disconnected.signal, AbortSignal.timeout(100_000)]);
     res.once('close', () => disconnected.abort());
@@ -16,7 +18,9 @@ export function chat(complete: Complete, mcpUrl: string): RequestHandler {
     };
     const heartbeat = setInterval(() => { if (!res.destroyed) res.write(': heartbeat\n\n'); }, 12_000);
     try {
-      await runTurn(res.locals.userId, res.locals.token, mcpUrl, input, complete, send, signal);
+      await runTurn(res.locals.userId, res.locals.token, mcpUrl, input, complete, send, signal, {
+        city, budget, diet, allergens, hasCoordinates: location !== null,
+      });
       if (signal.aborted) send('error', { message: 'The turn timed out. Check your cart or Orders before retrying.' });
     } catch (error) {
       send('error', { message: error instanceof AppError ? error.message : 'The conversation could not be saved. Check your cart or Orders before retrying.' });
