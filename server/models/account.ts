@@ -5,9 +5,17 @@ import type { profile } from '../validators/input.js';
 export type Profile = z.infer<typeof profile>;
 export type CartLine = { dishId: string; quantity: number };
 export type Constraints = { diets: Profile['diet'][]; allergens: string[]; budgetPaise?: number };
+export type CartBudgetApproval = { limitPaise: number; approvedAt: number; dishId: string; scope: CartLine[]; previousCapPaise?: number };
+export type OrderBudgetOverride = { limitPaise: number; approvedAt: number; conversationId: string };
+export type PendingCartBudget = {
+  version: number; expiresAt: number; dishId: string; quantity: number; totalPaise: number; limitPaise: number;
+  replacementDishId?: string;
+  restrictions: Pick<Constraints, 'diets' | 'allergens'>;
+};
 export type Line = CartLine & { name: string; restaurantId: string; unitPaise: number };
 export type Quote = {
   lines: Line[]; totalPaise: number; budgetPaise: number; requiresAdditionalApproval: boolean;
+  orderBudget?: { limitPaise: number; approvedAt: number; dishId?: string };
 };
 export type Confirmation = {
   id: string; expiresAt: number; quote: Quote;
@@ -18,7 +26,8 @@ export type Order = {
 export type AccountData = {
   _id: string; email?: string; passwordHash?: string; profile: Profile;
   version: number; cart: CartLine[]; constraints: Constraints;
-  confirmation: Confirmation | null; orders: Order[];
+  confirmation: Confirmation | null; orders: Order[]; cartBudget?: CartBudgetApproval | null;
+  orderBudgetOverride?: OrderBudgetOverride | null;
 };
 const mixed = mongoose.Schema.Types.Mixed;
 const cartLineSchema = new mongoose.Schema<CartLine>({
@@ -37,6 +46,8 @@ const schema = new mongoose.Schema<AccountData>({
   cart: { type: [cartLineSchema], default: [] },
   constraints: { type: mixed, required: true, default: () => ({ diets: [], allergens: [] }) },
   confirmation: { type: mixed, default: null },
+  cartBudget: { type: mixed, default: null },
+  orderBudgetOverride: { type: mixed, default: null },
   orders: { type: [orderSchema], default: [] },
 }, { versionKey: false, minimize: false });
 export const Account = mongoose.model<AccountData>('Account', schema);

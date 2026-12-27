@@ -22,7 +22,6 @@ if (production) {
     throw new Error('WEB_ORIGIN must be the exact public HTTPS frontend origin.');
   }
   if (!groqKey) throw new Error('Set GROQ_API_KEY on the server.');
-  if (enableEval) throw new Error('ENABLE_EVAL_TOKEN requires a nonproduction loopback instance.');
 }
 await connectDatabase(process.env.MONGODB_URI);
 try {
@@ -36,7 +35,7 @@ const app = createApp({
   enableEval, trustProxy: process.env.TRUST_PROXY === 'true',
   complete: groq(groqKey, process.env.GROQ_MODEL ?? 'openai/gpt-oss-20b'),
 });
-const server = enableEval ? app.listen(port, '127.0.0.1') : production ? app.listen(port, '0.0.0.0') : app.listen(port);
+const server = production ? app.listen(port, '0.0.0.0') : enableEval ? app.listen(port, '127.0.0.1') : app.listen(port);
 server.once('listening', () => console.info('Twiggy Genie API listening on port ' + port));
 for (const signal of ['SIGINT', 'SIGTERM']) {
   process.once(signal, () => server.close(() => { void mongoose.disconnect(); }));

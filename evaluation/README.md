@@ -14,7 +14,7 @@ npm run eval:official
 
 The official runner checks every source expectation type. It adds a fresh user for each attempt, defaults an unspecified assessment budget to ₹1,200, and uses the mean of the city restaurant coordinates as a reproducible delivery point. It tests the first source turn and never sends a confirmation on the user's behalf. The resulting quotes, order records and MCP search candidates are checked against the source catalog. See the evaluation report for how ambiguous source expectations are scored.
 
-Set `EVAL_IDS` to comma-separated IDs or ranges, `EVAL_RESUME=true` to skip IDs already present in the checkpoint, and `EVAL_OUTPUT_PATH` for a separate run. Run one process per output file. The default checkpoint is ignored by Git. A budget of 10 requests per minute calls for at least 6.1 seconds between provider requests, with additional time when the account's token budget is low. [Groq rate limits](https://console.groq.com/docs/rate-limits)
+Set `EVAL_IDS` to comma-separated IDs or ranges and `EVAL_OUTPUT_PATH` for a separate run. The runner saves its checkpoint and stops when Genie reports a provider rate limit. After the retry window, use `EVAL_RESUME=true` to skip completed cases and retry provider or transport failures. Run one process per output file. The default checkpoint is ignored by Git. A budget of 10 requests per minute calls for at least 6.1 seconds between provider requests, with additional time when the account's token budget is low. [Groq rate limits](https://console.groq.com/docs/rate-limits)
 
 Use `EVAL_REPORT_ONLY=true` to regenerate the summary from an existing checkpoint without making provider requests. The success rate uses the latest completed attempt for each distinct source ID.
 

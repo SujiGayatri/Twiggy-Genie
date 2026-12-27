@@ -33,8 +33,10 @@ export const search = z.object({
   maxEtaMinutes: z.number().int().positive().max(480).optional(),
 }).strict();
 export const edit = z.object({
-  dishId: id, operation: z.enum(['add', 'set', 'remove']).default('add'),
+  dishId: id, operation: z.enum(['add', 'set', 'remove', 'replace']).default('add'),
   quantity: z.number().int().min(1).max(30).optional(), maxBudget: budget.optional(),
+  expectedQuantity: z.number().int().min(0).max(30).optional(),
+  expectedVersion: z.number().int().nonnegative().optional(), replacementDishId: id.optional(),
   diet: diet.optional(), allergens: allergenList.optional(),
 }).strict();
 export const preview = z.object({

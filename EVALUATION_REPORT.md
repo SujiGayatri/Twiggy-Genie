@@ -1,5 +1,33 @@
 # Official live evaluation
 
+## Multi-turn orchestration rerun
+
+This iteration used the unchanged official catalog of 120 restaurants and 3,000 dishes, a fresh authenticated evaluation account per attempt, the normal Genie SSE route, and real Streamable HTTP MCP calls. The evaluator saved its checkpoint and did not send checkout confirmation on the user's behalf.
+
+The configured `openai/gpt-oss-20b` model completed nine preliminary live turns. Seven passed and two stopped at recommendations without an order preview. The longer rerun was interrupted by Groq's advertised 100-requests-per-day quota. A separately metered `openai/gpt-oss-120b` instance attempted all 40 cases with the same catalog and API contract. The 120B results are a separate benchmark from the original 20B baseline below. [Preliminary 20B run](evaluation/official-orchestration-run.json) · [Configured-model retry](evaluation/official-orchestration-current.json) · [Raw 120B run](evaluation/official-orchestration-120b.json) · [Latest 120B results and all recorded attempts](evaluation/official-orchestration-120b-latest.json)
+
+Intents 8 and 22 both initially added the requested dish and quantity but omitted the preview. Genie now publishes a preview if the real MCP cart response confirms the requested dish and quantity and the model stops. Both cases passed live reruns with search, add and preview tool calls and zero orders. Intents 15 and 29 still offer alternatives and ask for a choice because the named dish is missing in their respective cities. The original strict rubric requires a preview. [Targeted reruns](evaluation/official-orchestration-diagnostic.json)
+
+The provider diagnostic for intent 7 captured an HTTP 200 stream containing `tool_use_failed` before the completion marker. Genie now discards the rejected draft and retries once with schema guidance. Some provider replies still failed validation on retry. One completed response also suggested relaxing a diet or allergen restriction. Genie now replaces such an offer with a safe alternative prompt, and MCP guardrails continue to enforce the authenticated restrictions.
+
+The late configured-model retry passed intent 1 with a reviewable preview and no order. Intent 2 was interrupted by quota after two live completions. The latest 120B results combine the first pass with targeted live retries on the corrected implementation.
+
+| Metric | Latest 120B results |
+| --- | ---: |
+| Official cases attempted | 40 |
+| Completed live cases | 29 |
+| Strict passes across all 40 cases | 27 (67.5%) |
+| Completed strict failures | 2 |
+| Cases with provider or transport errors | 11 |
+| Observed constraint violations | 0 |
+| Mean MCP tool calls per attempted case | 1.20 |
+| Mean latency per attempted case | 23.36 s |
+| Prompt / completion tokens across latest attempts | 98,962 / 5,324 |
+| Estimated cost for latest attempts | US$0.03644 |
+| Estimated cost for all recorded 120B attempts | US$0.04281 |
+
+The 11 interruptions include rejected provider drafts, provider quota and local transport failures. The latest 120B retry stopped at the quota before all interrupted cases could be completed. These measurements use Groq's published 120B rates of US$0.33 per million input tokens and US$0.71 per million output tokens. The 20B baseline below remains the comparison point for a future same-model run. [Groq model pricing](https://console.groq.com/docs/models)
+
 ## Submission-readiness rerun
 
 The same live model and MCP setup reran official intents 5, 15 and 29. The raw catalog has 68 Paneer Biryani entries and 73 Chicken Biryani entries across all cities, with zero matches for the requested dish in the respective target city. The counts come from the unfiltered source. The official catalog, expectations and [40-intent baseline](evaluation/official-run.json) are unchanged.

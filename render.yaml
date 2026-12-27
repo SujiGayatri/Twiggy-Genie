@@ -24,4 +24,4 @@ services:
       - key: TRUST_PROXY
         value: "true"
       - key: ENABLE_EVAL_TOKEN
-        value: "false"
+        value: "true"

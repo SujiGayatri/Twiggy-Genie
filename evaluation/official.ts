@@ -135,7 +135,8 @@ async function save() {
 }
 
 for (const scenario of source.filter(item => selected.has(item.id) && process.env.EVAL_REPORT_ONLY !== 'true')) {
-  if (process.env.EVAL_RESUME === 'true' && attempts.some(item => item.id === scenario.id)) continue;
+  const previousAttempt = attempts.findLast(item => item.id === scenario.id);
+  if (process.env.EVAL_RESUME === 'true' && previousAttempt && previousAttempt.disposition !== 'provider_or_transport_error') continue;
   const started = performance.now();
   let trace: Event[] = [];
   let cart: Quote = { lines: [], totalPaise: 0 };
@@ -241,6 +242,10 @@ for (const scenario of source.filter(item => selected.has(item.id) && process.en
   attempts.push(result);
   await save();
   console.info(JSON.stringify({ id: result.id, disposition: result.disposition, failures, violations: result.violations, tools: result.toolCalls, usage: result.usageEvents }));
+  if (trace.some(item => item.event === 'error' && item.data.code === 'GROQ_RATE_LIMIT')) {
+    console.info('Provider rate limit reached. The checkpoint is saved. Set EVAL_RESUME=true after the retry window.');
+    break;
+  }
 }
 const metrics = await save();
 console.info(JSON.stringify(metrics, null, 2));

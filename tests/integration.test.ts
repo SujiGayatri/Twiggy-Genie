@@ -27,8 +27,42 @@ const call = (name: string, args: object) => ({
 });
 
 const scripted: Complete = async (messages, tools) => {
+  if (messages.findLast(item => item.role === 'user')?.content === 'Plain Dosa for two') {
+    if (messages.at(-1)?.role !== 'tool') return { text: '', calls: [call('add_to_cart', { dishId: 'dosa', quantity: 2 })] };
+    return { text: 'Added two servings of Plain Dosa to your cart.', calls: [] };
+  }
+  if (tools.some(tool => tool.function.name === 'interpret_cart_intent')) {
+    const message = messages.at(-1)?.content;
+    if (message === "I'd prefer it with a total of three portions.") return {
+      text: '', calls: [call('interpret_cart_intent', { operation: 'SET_QUANTITY', reference: 'Paneer Biryani', quantity: 3 })],
+    };
+    if (message === 'Adjust the quantity of the item in my cart.') return {
+      text: '', calls: [call('interpret_cart_intent', { operation: 'SET_QUANTITY', reference: 'the item in my cart' })],
+    };
+    if (message === 'Swap it for Chilli Paneer.') return {
+      text: '', calls: [call('interpret_cart_intent', { operation: 'REPLACE_ITEM', reference: 'it', replacement: 'Chilli Paneer' })],
+    };
+    if (message === 'Swap it for Paneer Biryani.') return {
+      text: '', calls: [call('interpret_cart_intent', { operation: 'REPLACE_ITEM', reference: 'it', replacement: 'Paneer Biryani' })],
+    };
+  }
+  if (messages.findLast(item => item.role === 'user')?.content === 'Show me vegetarian dishes in Hyderabad.') {
+    if (messages.at(-1)?.role !== 'tool') return {
+      text: '', calls: [call('search_restaurants', { diet: 'veg' }), call('add_to_cart', { dishId: 'D2047' })],
+    };
+    return { text: '| Recommendation | Meal |\n| --- | --- |\n| City lunch picks | Vegetarian |', calls: [] };
+  }
+  if (messages.findLast(item => item.role === 'user')?.content === 'Show me vegetarian restaurants in Hyderabad under ₹400.') {
+    if (messages.at(-1)?.role !== 'tool') return { text: '', calls: [call('search_restaurants', {
+      diet: 'veg', cuisine: 'Vegetarian', query: 'vegetarian restaurants in Hyderabad', maxPrice: 200,
+    })] };
+    const { items } = JSON.parse(messages.at(-1)!.content) as { items: { dishId: string }[] };
+    const deltas = ['## Hyderabad picks\n\n| Dish | Notes |\n', '| --- | --- |\n| First dish | Vegetarian |', '\n\n[[recom', 'mend:' + items[0].dishId + ',unknown-dish]]'];
+    return { text: deltas.join(''), deltas, calls: [] };
+  }
   if (messages.at(-1)?.role === 'tool') return { text: 'I checked that for you.', calls: [] };
   const text = messages.at(-1)?.content ?? '';
+  if (text === 'Order something vegetarian.') return { text: '', calls: [call('search_restaurants', { query: 'Plain Dosa' })] };
   if (text === 'imaginary pilaf for two') return { text: '', calls: [call('search_restaurants', { query: 'imaginary pilaf' })] };
   if (text.includes('Show options')) return { text: '', calls: [call('search_restaurants', {})] };
   if (text.includes('Order me')) return { text: '', calls: [call('preview_order', {}), call('place_order', {})] };
@@ -76,6 +110,35 @@ const cart = (token: string) => http().get('/api/cart').auth(token, { type: 'bea
 const orders = (token: string) => http().get('/api/orders').auth(token, { type: 'bearer' });
 
 describe('HTTP commerce and MCP', () => {
+  it('stages one eligible delegated meal when the model stops at a recommendation', async () => {
+    const token = await user();
+    const turn = await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: randomUUID(), message: 'Order something vegetarian.' }).expect(200);
+    expect(turn.text).toContain('event: preview');
+    expect((await cart(token)).body.lines).toMatchObject([{ dishId: 'dosa', quantity: 1 }]);
+    expect((await orders(token)).body).toEqual([]);
+  });
+
+  it('publishes a preview after staging a quantified named meal when the model stops early', async () => {
+    const token = await user();
+    const turn = await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: randomUUID(), message: 'Plain Dosa for two' }).expect(200);
+    expect(turn.text).toContain('event: preview');
+    expect((await cart(token)).body.lines).toMatchObject([{ dishId: 'dosa', quantity: 2 }]);
+    expect((await orders(token)).body).toEqual([]);
+  });
+
+  it('replaces a resolved dish atomically and keeps the old line if the replacement is unsafe', async () => {
+    for (const allergens of [[], ['milk']]) {
+      const token = await user({ allergens });
+      await add(token, 'dosa', 2).expect(200);
+      const turn = await http().post('/api/chat').auth(token, { type: 'bearer' })
+        .send({ conversationId: randomUUID(), message: 'Swap it for Chilli Paneer.' }).expect(200);
+      expect(turn.text).toContain(allergens.length ? 'no eligible replacement' : 'now has 2 × Chilli Paneer');
+      expect((await cart(token)).body.lines).toMatchObject([{ dishId: allergens.length ? 'dosa' : 'paneer', quantity: 2 }]);
+    }
+  });
+
   it('limits production-shaped CORS and MCP origins, disables evaluation token issuance, and reports database readiness', async () => {
     let ready = true;
     const origin = 'https://twiggy-web.example.test';
@@ -347,4 +410,240 @@ describe('HTTP commerce and MCP', () => {
       expect(cart.structuredContent).toMatchObject({ lines: [] });
     } finally { await Promise.all(clients.map(({ client }) => client.close())); }
   }, 30_000);
+
+  it('streams intact Markdown and only selected Hyderabad dishes with authoritative card details', async () => {
+    await seedCatalog(await loadOfficialCatalog());
+    const token = await user({ city: 'Hyderabad', diet: 'nonveg', budget: 500 });
+    await http().put('/api/profile').auth(token, { type: 'bearer' }).send({
+      ...profile, diet: 'nonveg', city: 'Hyderabad', location: { lat: 17.39, lng: 78.49 }, address: '',
+    }).expect(200);
+    const response = await http().post('/api/chat').auth(token, { type: 'bearer' }).send({
+      conversationId: randomUUID(), message: 'Show me vegetarian restaurants in Hyderabad under ₹400.',
+    }).expect(200);
+    const frames = response.text.split('\n\n').filter(frame => frame.startsWith('event: ')).map(frame => {
+      const [event, data] = frame.split('\n');
+      return { event: event.slice(7), data: JSON.parse(data.slice(6)) };
+    });
+    const deltas = frames.filter(frame => frame.event === 'delta');
+    expect(deltas.length).toBeGreaterThan(1);
+    expect(deltas.map(frame => frame.data.text).join('')).toBe('## Hyderabad picks\n\n| Dish | Notes |\n| --- | --- |\n| First dish | Vegetarian |');
+    const source = frames.find(frame => frame.event === 'tool' && frame.data.status === 'success')!.data.data.items;
+    const { items: [card], items } = frames.find(frame => frame.event === 'recommendations')!.data;
+    expect(source.length).toBeGreaterThan(1);
+    expect(items).toHaveLength(1);
+    expect(source[0].etaMinutes).toBeGreaterThan(0);
+    expect(card).toMatchObject({
+      dishId: source[0].dishId, name: source[0].name, restaurantName: source[0].restaurantName,
+      pricePaise: source[0].pricePaise, etaMinutes: source[0].etaMinutes, allergens: source[0].allergens,
+      kind: 'veg', spiceLevel: source[0].spiceLevel, quantity: 1,
+      constraints: { diet: 'veg', maxBudget: 400 },
+    });
+    const addition = await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: card.dishId, operation: 'add', quantity: card.quantity, ...card.constraints }).expect(200);
+    expect(addition.body.totalPaise).toBe(source[0].pricePaise);
+    const changed = await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: card.dishId, operation: 'set', quantity: 2 }).expect(200);
+    expect(changed.body.totalPaise).toBe(source[0].pricePaise * 2);
+    const removed = await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: card.dishId, operation: 'remove' }).expect(200);
+    expect(removed.body.lines).toEqual([]);
+    expect((await orders(token)).body).toHaveLength(0);
+
+    const fallback = await http().post('/api/chat').auth(token, { type: 'bearer' }).send({
+      conversationId: randomUUID(), message: 'Show me vegetarian dishes in Hyderabad.',
+    }).expect(200);
+    const [, data] = /^event: recommendations\ndata: (.+)$/m.exec(fallback.text) ?? [];
+    expect(JSON.parse(data).items).toEqual(expect.arrayContaining([expect.objectContaining({ kind: 'veg' })]));
+    expect(fallback.text).toContain('| City lunch picks | Vegetarian |');
+    expect((await cart(token)).body.lines).toEqual([]);
+  }, 20_000);
+
+  it('returns server checkout details, rejects a changed MCP preview, and only places after explicit approval', async () => {
+    const token = await user({ allergens: ['peanut'], budget: 500 });
+    await http().put('/api/profile').auth(token, { type: 'bearer' }).send({
+      ...profile, allergens: ['peanut'], address: '42 Test Street', location: { lat: 12.97, lng: 77.59 },
+    }).expect(200);
+    await add(token, 'dosa').expect(200);
+    const conversationId = randomUUID();
+    const chat = (body: object) => http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId, ...body }).expect(200);
+    const quoteFrom = (response: { text: string }) => JSON.parse(/^event: preview\ndata: (.+)$/m.exec(response.text)![1]);
+    const first = quoteFrom(await chat({ message: 'Preview my order.' }));
+    expect(first).toMatchObject({
+      delivery: { address: '42 Test Street', city: 'Bengaluru', etaMinutes: expect.any(Number) },
+      validation: { diets: ['veg'], allergens: ['peanut'] },
+      quote: { budgetPaise: 50_000, lines: [expect.objectContaining({ dishId: 'dosa', quantity: 1 })] },
+    });
+    expect((await orders(token)).body).toHaveLength(0);
+    await add(token, 'dosa').expect(200);
+    const stale = await chat({ approval: { confirmationId: first.id, approvedAbove2000: false } });
+    expect(stale.text).toContain('event: checkout_error');
+    expect(stale.text).toContain('Preview your current cart and use its confirmation ID.');
+    expect((await orders(token)).body).toHaveLength(0);
+    const fresh = quoteFrom(await chat({ message: 'Preview my order.' }));
+    expect(fresh.id).not.toBe(first.id);
+    const checkout = await chat({ approval: { confirmationId: fresh.id, approvedAbove2000: false } });
+    expect(checkout.text).toContain('event: order');
+    expect((await orders(token)).body).toHaveLength(1);
+    expect((await cart(token)).body.lines).toEqual([]);
+  });
+
+  it('uses exact Hyderabad variant quantities and a separately approved, scoped cart budget', async () => {
+    await seedCatalog(await loadOfficialCatalog());
+    const token = await user({ city: 'Hyderabad', allergens: ['peanuts'], budget: 300 });
+    const regular = 'D2047', special = 'D1444';
+    const conversationId = randomUUID();
+    const chat = (message: string, id = conversationId) => http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: id, message }).expect(200);
+    const state = () => cart(token).expect(200);
+    await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: regular, operation: 'add', quantity: 1, maxBudget: 300 }).expect(200);
+    expect((await add(token, special).expect(422)).body.message).toContain('₹558.00');
+    expect((await chat('Make it two')).text).toContain('₹572.00');
+    expect((await chat('Add two more')).text).toContain('₹858.00');
+    expect((await chat('I want two regular Mysore Masala Dosas from Green Hub 82.')).text).toContain('₹572.00');
+    expect((await state()).body).toMatchObject({
+      totalPaise: 28_600, budgetPaise: 30_000, lines: [{ dishId: regular, quantity: 1 }],
+    });
+    const old = (await preview(token).expect(200)).body;
+    const requested = await chat('Please increase the budget only for two regular Mysore Masala Dosas from Green Hub 82.');
+    expect(requested.text).toContain('2 × Mysore Masala Dosa (Regular) from Green Hub 82');
+    expect(requested.text).toContain('approve budget ₹572');
+    expect((await state()).body.budgetPaise).toBe(30_000);
+    expect((await chat('approve budget ₹572', randomUUID())).text).toContain('no pending cart budget');
+    expect((await chat('approve budget ₹600')).text).toContain('pending cart budget is ₹572');
+    expect((await chat('approve budget ₹572')).text).toContain('subtotal ₹572');
+    await place(token, old.id).expect(409);
+    const account = await http().get('/api/profile').auth(token, { type: 'bearer' }).expect(200);
+    expect(account.body).toMatchObject({ budget: 300, diet: 'veg', allergens: ['peanut'] });
+    expect((await state()).body).toMatchObject({
+      budgetPaise: 57_200, totalPaise: 57_200, lines: [{ dishId: regular, quantity: 2 }],
+    });
+    const doubled = await chat('Double it');
+    expect(doubled.text).toContain('₹1144.00');
+    expect(doubled.text).toContain('The ₹572 cart budget only covers the approved items and quantities.');
+    expect((await state()).body.lines[0].quantity).toBe(2);
+    expect((await chat('Remove one')).text).toContain('Subtotal ₹286');
+    expect((await add(token, special).expect(422)).body.message).toContain('₹558.00, above the applicable ₹300.00');
+    await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: regular, operation: 'set', quantity: 2 }).expect(200);
+    const reviewed = await chat('Preview my order.');
+    const [, payload] = /^event: preview\ndata: (.+)$/m.exec(reviewed.text)!;
+    const quoted = JSON.parse(payload);
+    expect(quoted.quote).toMatchObject({ totalPaise: 57_200, budgetPaise: 57_200, lines: [{ dishId: regular, quantity: 2 }] });
+    expect((await orders(token)).body).toEqual([]);
+    const placed = await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId, approval: { confirmationId: quoted.id, approvedAbove2000: false } }).expect(200);
+    expect(placed.text).toContain('event: order');
+    expect((await orders(token)).body).toHaveLength(1);
+    expect((await state()).body).toMatchObject({ budgetPaise: 30_000, totalPaise: 0, lines: [] });
+    expect((await state()).body.orderBudget).toBeUndefined();
+  }, 25_000);
+
+  it('asks when a cart reference is ambiguous and a stale quantity cannot overwrite a newer one', async () => {
+    const token = await user({ budget: 1000 });
+    await add(token, 'dosa').expect(200);
+    await add(token, 'platter').expect(422);
+    const valid = await add(token, 'dosa', 1).expect(200);
+    expect(valid.body.lines[0].quantity).toBe(2);
+    await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: 'dosa', operation: 'set', quantity: 4, expectedQuantity: 1 }).expect(409);
+    expect((await cart(token)).body.lines[0].quantity).toBe(2);
+
+    const hyderabad = await user({ city: 'Hyderabad', budget: 1000 });
+    await add(hyderabad, 'D2047').expect(200);
+    await add(hyderabad, 'D1444').expect(200);
+    const conversationId = randomUUID();
+    const chat = (message: string) => http().post('/api/chat').auth(hyderabad, { type: 'bearer' })
+      .send({ conversationId, message }).expect(200);
+    const ambiguous = await chat('Make it two');
+    expect(ambiguous.text).toContain('Which cart item did you mean:');
+    expect(ambiguous.text).toContain('Dosa Darbar 58');
+    expect(ambiguous.text).toContain('Green Hub 82');
+    expect(ambiguous.text).not.toContain('"name":"add_to_cart"');
+    expect((await chat('Remove the special Mysore Masala Dosa from Dosa Darbar 58')).text).toContain('Removed Mysore Masala Dosa (Special)');
+    expect((await chat('Remove this dish')).text).toContain('Removed Mysore Masala Dosa (Regular)');
+    expect((await cart(hyderabad)).body.lines).toEqual([]);
+  });
+
+  it('keeps the high-value checkout approval separate from scoped budget consent and resets the cap on clear', async () => {
+    const token = await user({ city: 'Hyderabad', allergens: ['peanuts'], budget: 300 });
+    await add(token, 'D2047').expect(200);
+    const conversationId = randomUUID();
+    const chat = (message: string) => http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId, message }).expect(200);
+    const proposal = await chat('Increase the budget for eight regular Mysore Masala Dosas from Green Hub 82.');
+    expect(proposal.text).toContain('approve budget ₹2288');
+    await chat('approve budget ₹2288');
+    const review = await chat('Preview my order.');
+    const [, quoteData] = /^event: preview\ndata: (.+)$/m.exec(review.text)!;
+    const quoted = JSON.parse(quoteData);
+    expect(quoted.quote).toMatchObject({ totalPaise: 228_800, requiresAdditionalApproval: true });
+    expect((await chat('yes')).text).toContain('Please use the approval checkbox');
+    await place(token, quoted.id).expect(422);
+    await http().delete('/api/cart').auth(token, { type: 'bearer' }).expect(200);
+    expect((await cart(token)).body).toMatchObject({ budgetPaise: 30_000, totalPaise: 0, lines: [] });
+    expect((await orders(token)).body).toEqual([]);
+  });
+
+  it('resumes the reported Paneer Biryani edit after approving an explicit cart budget', async () => {
+    const token = await user({ city: 'Hyderabad', allergens: ['peanuts'], budget: 300 });
+    await add(token, 'D0079').expect(200);
+    const conversationId = randomUUID();
+    const chat = async (message: string, id = conversationId) => (await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId: id, message }).expect(200)).text;
+    expect(await chat('Make the item in my cart two servings.')).toContain('Approve a temporary budget of ₹572');
+    expect((await cart(token)).body).toMatchObject({ totalPaise: 28_600, lines: [{ dishId: 'D0079', quantity: 1 }] });
+    expect(await chat('increase it to 500')).toContain('short by ₹72');
+    expect(await chat('yeahh', randomUUID())).toContain('no pending cart change');
+    expect(await chat('increase it to 600')).toContain('Approved ₹600 for this cart. It now has 2 × Paneer Biryani, subtotal ₹572');
+    expect((await cart(token)).body).toMatchObject({ totalPaise: 57_200, budgetPaise: 60_000, lines: [{ dishId: 'D0079', quantity: 2 }] });
+    expect((await http().get('/api/profile').auth(token, { type: 'bearer' })).body.budget).toBe(300);
+    expect(await chat('go for it')).toContain('no pending cart change');
+    expect((await orders(token)).body).toEqual([]);
+    const response = await chat('Preview my order.');
+    expect(response).toContain('event: preview');
+    expect(await chat('Make the item in my cart two servings.')).toContain('already has 2');
+    expect(await chat('yes')).toContain('event: order');
+    expect((await cart(token)).body).toMatchObject({ totalPaise: 0, budgetPaise: 30_000, lines: [] });
+  });
+
+  it('uses typed interpretation, resolves clarification, and invalidates pending approval after a UI edit', async () => {
+    const token = await user({ city: 'Hyderabad', budget: 900 });
+    const conversationId = randomUUID();
+    const chat = async (message: string) => (await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId, message }).expect(200)).text;
+    await add(token, 'D0079').expect(200);
+    expect(await chat("I'd prefer it with a total of three portions.")).toContain('now has 3 × Paneer Biryani');
+    expect(await chat('Set the quantity to three.')).toContain('already has 3 × Paneer Biryani');
+    expect(await chat('Adjust the quantity of the item in my cart.')).toContain('How many servings');
+    expect(await chat('one serving')).toContain('now has 1 × Paneer Biryani');
+    await add(token, 'D2047').expect(200);
+    expect(await chat('Make it two')).toContain('Which cart item did you mean');
+    expect(await chat('sure')).toContain('Which cart item did you mean');
+    expect(await chat('Paneer Biryani from Royal Corner 4')).toContain('now has 2 × Paneer Biryani');
+    expect(await chat('Double it')).toContain('Which cart item did you mean');
+    expect(await chat('Paneer Biryani from Royal Corner 4')).toContain('Approve a temporary budget of ₹1430');
+    const edited = await http().post('/api/cart').auth(token, { type: 'bearer' })
+      .send({ dishId: 'D2047', operation: 'remove' }).expect(200);
+    expect(edited.body.totalPaise).toBe(57_200);
+    expect(await chat('go ahead')).toContain('budget proposal is no longer current');
+    expect((await cart(token)).body).toMatchObject({ totalPaise: 57_200, budgetPaise: 90_000, lines: [{ dishId: 'D0079', quantity: 2 }] });
+    expect((await orders(token)).body).toEqual([]);
+  }, 20_000);
+
+  it('retains the authenticated replacement operation while choosing a catalog match', async () => {
+    const token = await user({ city: 'Hyderabad', budget: 1000 });
+    await add(token, 'D2047').expect(200);
+    const conversationId = randomUUID();
+    const chat = async (message: string) => (await http().post('/api/chat').auth(token, { type: 'bearer' })
+      .send({ conversationId, message }).expect(200)).text;
+    const options = await chat('Swap it for Paneer Biryani.');
+    expect(options).toContain('Which replacement would you like:');
+    expect(options).toContain('Paneer Biryani (Special) from Royal Corner 4 at ₹343');
+    expect((await cart(token)).body.lines[0].dishId).toBe('D2047');
+    expect(await chat('go for it')).toContain('Which replacement would you like:');
+    expect(await chat('Paneer Biryani (Special) from Royal Corner 4 at ₹343')).toContain('now has 1 × Paneer Biryani (Special)');
+    expect((await cart(token)).body.lines).toMatchObject([{ dishId: 'D0099', quantity: 1, unitPaise: 34_300 }]);
+  });
 });

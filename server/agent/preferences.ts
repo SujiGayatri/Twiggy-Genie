@@ -9,7 +9,7 @@ export function preferencesFromMessage(previous: Constraints, message: string): 
   if (/\b(?:eggetarian|ovo[ -]vegetarian)\b/i.test(message)) diets.push('eggetarian');
   const allergy = /\ballergic to\s+([^.!?;]+)/i.exec(message)?.[1]?.split(/\s+and\s+(?:i\b|want\b|find\b|show\b)|,|\s+and\s+/i)
     .map(value => value.trim()).filter(value => value.length > 0 && value.length <= 120) ?? [];
-  const match = /(?:under|at most|up to|budget(?:\s+is|\s+of)?)\s*(?:₹|rs\.?|inr)?\s*([\d,]+(?:\.\d{1,2})?)(?![\d,.]|\s*(?:minutes?|mins?|hours?|hrs?|km)\b)/i.exec(message);
+  const match = /(?:under|at most|up to|budget(?:\s+is|\s+of)?)\s*(?:₹|rs\.?|inr)?\s*(\d[\d,]*(?:\.\d{1,2})?)(?![\d,]|\.\d|\s*(?:minutes?|mins?|hours?|hrs?|km)\b)/i.exec(message);
   const amount = match ? Number(match[1].replaceAll(',', '')) : 0;
   const budgetPaise = amount >= .01 && amount <= 1_000_000
     ? Math.min(previous.budgetPaise ?? Infinity, paise(amount)) : previous.budgetPaise;

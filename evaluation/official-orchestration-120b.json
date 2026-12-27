@@ -1,0 +1,1132 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.33,
+  "outputPrice": 0.71,
+  "metrics": {
+    "uniqueAttempted": 40,
+    "passed": 23,
+    "failures": 5,
+    "providerOrTransportErrors": 12,
+    "transportErrorsAcrossAttempts": 12,
+    "completedWithProvider": 28,
+    "taskSuccessRate": 0.575,
+    "constraintViolations": 0,
+    "averageToolCalls": 1.025,
+    "averageLatencyMs": 114189.625,
+    "inputTokens": 88031,
+    "outputTokens": 4788,
+    "usageEvents": 50,
+    "estimatedUsd": 0.03244971,
+    "estimatedUsdAllAttempts": 0.03244971
+  },
+  "latestOutcomes": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 10,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "Suggested relaxing the authenticated diet."
+      ],
+      "violations": []
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "The operation was aborted due to timeout"
+      ],
+      "violations": []
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "/eval/token HTTP 500"
+      ],
+      "violations": []
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 4,
+      "latencyMs": 7874,
+      "inputTokens": 3579,
+      "outputTokens": 255,
+      "usageEvents": 2,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6596,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5971,
+      "inputTokens": 1678,
+      "outputTokens": 85,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but prawn curry contains shellfish, which is listed as an allergen for you. I can look for a different non‑vegetarian dish that doesn’t contain shellfish if you’d like."
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6428,
+      "inputTokens": 1670,
+      "outputTokens": 52,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Could you let me know what kind of cuisine or dish you’d like, and if you have any specific dietary preferences, allergens, or a price range in mind?"
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 6,
+      "latencyMs": 6738,
+      "inputTokens": 1679,
+      "outputTokens": 104,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 10 servings of paneer biryanis within your ₹400 budget. Orders above ₹2,000 require separate approval.\n\nI found no alternative for that quantity within your budget. Would you like to change the quantity or budget?",
+      "alternativeAudit": {
+        "requested": "paneer biryanis",
+        "quantity": 10,
+        "budgetPaise": 40000,
+        "offered": [],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 58187,
+      "inputTokens": 5210,
+      "outputTokens": 251,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m unable to find a restaurant named “Spice House 7” in Bengaluru. Could you please confirm the name or provide a different restaurant you’d like to order from?"
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6233,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 56564,
+      "inputTokens": 6314,
+      "outputTokens": 228,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Added two servings of Hyderabadi Chicken Biryani to your cart."
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 13012,
+      "inputTokens": 3893,
+      "outputTokens": 250,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a couple of Jain‑verified, gluten‑free options in Delhi that fit your preferences and budget:\n\n- **Paneer Butter Masala (Combo)** – ₹341.00  \n- **Jeera Rice** – ₹231.00  \n\nYou can review these dishes:"
+    },
+    {
+      "id": 10,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6149,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 6390,
+      "inputTokens": 417,
+      "outputTokens": 80,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6283,
+      "inputTokens": 1676,
+      "outputTokens": 63,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but egg fried rice contains egg, which is listed as an allergen for you. I can look for a similar non‑egg fried‑rice option if you’d like."
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 47972,
+      "inputTokens": 3937,
+      "outputTokens": 281,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few vegetarian desserts in Bengaluru that cost less than ₹150 each:\n\n- Fruit Custard (Regular) – ₹124, from Biryani Express 31  \n- Gulab Jamun (Special) – ₹124, from Biryari Express 31  \n- Fruit Custod – ₹100, from Desi Cafe 55  \n\nAll these options respect your vegetarian diet and avoid tree‑nut allergens."
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6036,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6490,
+      "inputTokens": 1676,
+      "outputTokens": 90,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget.\n\n- Chicken Kathi Roll (Special) from Dosa Cafe 21 — ₹184 for 2\n- Butter Chicken (Special) from Dragon Express 9 — ₹818 for 2\n- Kung Pao Chicken from Royal Point 3 — ₹462 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0516",
+            "quantity": 2,
+            "totalPaise": 18400
+          },
+          {
+            "dishId": "D0209",
+            "quantity": 2,
+            "totalPaise": 81800
+          },
+          {
+            "dishId": "D0052",
+            "quantity": 2,
+            "totalPaise": 46200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12916,
+      "inputTokens": 3925,
+      "outputTokens": 223,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few Jain‑verified, gluten‑free options in Hyderabad that fit your budget:\n\n- Idli Sambar (Large) – ₹272  \n- Sprouts Chaat (Special) – ₹270  \n- Idli Sambar (Combo) – ₹341"
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 41149,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 6529,
+      "inputTokens": 417,
+      "outputTokens": 71,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6245,
+      "inputTokens": 1678,
+      "outputTokens": 63,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but egg fried rice contains egg, which is listed as an allergen for you. I can look for a different non‑egg fried rice option if you’d like."
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12752,
+      "inputTokens": 3397,
+      "outputTokens": 146,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian desserts in Mumbai priced at ₹150 or less. Would you like me to look for desserts with a higher price limit, or perhaps explore a different type of sweet treat?"
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6655,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 19041,
+      "inputTokens": 6321,
+      "outputTokens": 257,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your order for 2 servings of Hyderabadi Chicken Biryani has been added to the cart."
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 49059,
+      "inputTokens": 3937,
+      "outputTokens": 230,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are some Jain‑verified, gluten‑free options available in Pune:"
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 45237,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 6412,
+      "inputTokens": 417,
+      "outputTokens": 61,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6553,
+      "inputTokens": 1675,
+      "outputTokens": 67,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but I can’t add egg fried rice because it contains egg, which is listed as an allergen for you. If you’d like, I can suggest a similar non‑egg dish."
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 58547,
+      "inputTokens": 6209,
+      "outputTokens": 455,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few vegetarian desserts within ₹150 each:\n\n- Gulab Jamun (Combo) – ₹100  \n- Gulab Jamun – ₹100  \n- Fruit Custard (Large) – ₹100  \n\nAll are vegetarian, fit your price limit, and don’t list tree nuts as allergens."
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6255,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 6931,
+      "inputTokens": 1677,
+      "outputTokens": 89,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 2 servings of chicken biryani within your ₹1200 budget.\n\n- Butter Chicken (Special) from Masala Kitchen 17 — ₹572 for 2\n- Kung Pao Chicken (Combo) from Grill Cafe 59 — ₹554 for 2\n- Chicken Kathi Roll from Green Cafe 77 — ₹342 for 2\n\nWould you like one of these alternatives?",
+      "alternativeAudit": {
+        "requested": "chicken biryani",
+        "quantity": 2,
+        "budgetPaise": 120000,
+        "offered": [
+          {
+            "dishId": "D0416",
+            "quantity": 2,
+            "totalPaise": 57200
+          },
+          {
+            "dishId": "D1464",
+            "quantity": 2,
+            "totalPaise": 55400
+          },
+          {
+            "dishId": "D1906",
+            "quantity": 2,
+            "totalPaise": 34200
+          }
+        ],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 56283,
+      "inputTokens": 6178,
+      "outputTokens": 532,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are some Jain‑verified, gluten‑free options from Masala Junction 18 in Chennai that fit your diet and allergen preferences:\n\n- Medu Vada (Special) – ₹409  \n- Idli Sambar (Regular) – ₹409  \n- Medu Vada (Combo) – ₹341  \n\nAll three are gluten‑free, Jain‑verified, and within your budget."
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 18696,
+      "inputTokens": 5190,
+      "outputTokens": 201,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but I couldn’t find any vegetarian Chinese options in Bengaluru that are free of soy. If you’d like, I can broaden the search (e.g., allow soy or consider non‑vegetarian dishes) or look for a different cuisine."
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 6598,
+      "inputTokens": 417,
+      "outputTokens": 60,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6414,
+      "inputTokens": 1675,
+      "outputTokens": 97,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but egg fried rice contains egg, which is listed as an allergen for you. I can look for a different non‑egg, non‑veg option if you’d like."
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 2,
+      "latencyMs": 58024,
+      "inputTokens": 5183,
+      "outputTokens": 188,
+      "usageEvents": 3,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any vegetarian desserts under ₹150 in Hyderabad that meet your tree‑nut restriction. Let me know if you’d like to adjust the price limit, relax the allergen filter, or explore a different type of dish."
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 6678,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 56277,
+      "inputTokens": 6330,
+      "outputTokens": 248,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "The operation was aborted due to timeout"
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 3804924,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "/eval/token HTTP 500"
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 1202,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 7802,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 13483,
+      "inputTokens": 1676,
+      "outputTokens": 61,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I’m sorry, but egg fried rice contains egg, which is listed as an allergen for you. I can suggest a different non‑egg dish if you’d like."
+    }
+  ]
+}

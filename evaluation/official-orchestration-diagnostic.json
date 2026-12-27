@@ -1,0 +1,126 @@
+{
+  "model": "openai/gpt-oss-120b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.33,
+  "outputPrice": 0.71,
+  "metrics": {
+    "uniqueAttempted": 3,
+    "passed": 2,
+    "failures": 0,
+    "providerOrTransportErrors": 1,
+    "transportErrorsAcrossAttempts": 2,
+    "completedWithProvider": 2,
+    "taskSuccessRate": 0.6666666666666666,
+    "constraintViolations": 0,
+    "averageToolCalls": 2,
+    "averageLatencyMs": 53829.333333333336,
+    "inputTokens": 12623,
+    "outputTokens": 472,
+    "usageEvents": 6,
+    "estimatedUsd": 0.00450071,
+    "estimatedUsdAllAttempts": 0.00450071
+  },
+  "latestOutcomes": [
+    {
+      "id": 7,
+      "attempt": 2,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 1553,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 64274,
+      "inputTokens": 6302,
+      "outputTokens": 212,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 7,
+      "attempt": 2,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie is temporarily unavailable. You can still manage your cart and orders."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 1298,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 95916,
+      "inputTokens": 6321,
+      "outputTokens": 260,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    }
+  ]
+}

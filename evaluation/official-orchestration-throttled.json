@@ -1,0 +1,1119 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.17,
+  "outputPrice": 0.36,
+  "metrics": {
+    "uniqueAttempted": 40,
+    "passed": 0,
+    "failures": 0,
+    "providerOrTransportErrors": 40,
+    "transportErrorsAcrossAttempts": 40,
+    "completedWithProvider": 0,
+    "taskSuccessRate": 0,
+    "constraintViolations": 0,
+    "averageToolCalls": 0.15,
+    "averageLatencyMs": 418.225,
+    "inputTokens": null,
+    "outputTokens": null,
+    "usageEvents": 0,
+    "estimatedUsd": null,
+    "estimatedUsdAllAttempts": null
+  },
+  "latestOutcomes": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 10,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": []
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 8828,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 292,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 215,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 238,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 222,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 318,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 456,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 353,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 193,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 10,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 191,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 11,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 131,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 12,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 194,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 13,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 208,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 14,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 206,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 15,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 196,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 16,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 130,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 17,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 249,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 18,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 159,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 19,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 270,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 20,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 197,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 21,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 205,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 22,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 205,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 23,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 169,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 24,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 169,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 25,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 132,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 26,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 178,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 27,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 172,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 28,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 183,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 29,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 171,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 30,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 162,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 31,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 173,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 32,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 120,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 33,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 160,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 34,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 282,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 35,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 173,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 36,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 177,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 37,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 170,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 38,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 172,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    },
+    {
+      "id": 39,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Missing completed live provider turn or token usage."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "view_cart"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 137,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Your cart is empty. Which dish would you like to add?"
+    },
+    {
+      "id": 40,
+      "attempt": 1,
+      "disposition": "provider_or_transport_error",
+      "failures": [
+        "Genie has reached the AI provider limit. Wait a minute and try again."
+      ],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 173,
+      "inputTokens": 0,
+      "outputTokens": 0,
+      "usageEvents": 0,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": ""
+    }
+  ]
+}

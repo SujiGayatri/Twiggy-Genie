@@ -11,6 +11,24 @@ afterEach(() => {
 });
 
 describe('Groq adapter', () => {
+  it('discards a rejected streamed tool draft and retries with schema guidance', async () => {
+    vi.stubEnv('GROQ_MIN_INTERVAL_MS', '0');
+    const responses = vi.fn()
+      .mockResolvedValueOnce(new Response(
+        'data: {"choices":[{"delta":{"content":"Partial draft"}}]}\n\n' +
+        'data: {"error":{"code":"tool_use_failed"}}\n\n',
+      ))
+      .mockResolvedValueOnce(new Response(
+        'data: {"choices":[{"delta":{"content":"Menu checked."}}],"usage":{"prompt_tokens":10,"completion_tokens":4}}\n\n' +
+        'data: [DONE]\n\n',
+      ));
+    vi.stubGlobal('fetch', responses);
+    const result = await groq('test-key', model)(messages, [], new AbortController().signal);
+    expect(result).toMatchObject({ text: 'Menu checked.', deltas: ['Menu checked.'], calls: [] });
+    expect(JSON.parse(responses.mock.calls[1][1].body).messages[0].content).toContain('exact tool names');
+    expect(responses).toHaveBeenCalledTimes(2);
+  });
+
   it('waits for Retry-After and retries a throttled provider request', async () => {
     vi.useFakeTimers();
     vi.stubEnv('GROQ_MIN_INTERVAL_MS', '0');

@@ -1,6 +1,6 @@
 # Test report
 
-## Verification
+## Earlier submission verification
 
 | Check | Result |
 | --- | --- |
@@ -29,3 +29,31 @@ During a later parallel run, the authentication test exceeded Vitest's five-seco
 In the first official browser smoke, Groq added the dish and changed its quantity, but the follow-up preview did not render. The current agent handles an unambiguous chat preview request through the authenticated MCP preview tool. The browser rerun displayed the ₹686 quote for two servings, confirmed it via the UI and tracked and cancelled the resulting simulated order.
 
 See [evaluation report](EVALUATION_REPORT.md) for checks against the live Groq model.
+
+## Cart orchestration regression
+
+The final serial run passed 41 tests across five files. TypeScript and the Vite production build passed. The integration suite verified the existing eight typed MCP tools and exercised checkout and cart edits over Streamable HTTP with isolated MongoDB. A parallel run hit the default Vitest deadline in the multi-turn clarification test. The test now has a 20-second deadline for its sequence of real HTTP and MCP calls.
+
+The reported browser failure began when “the item in my cart” was matched as a product name. The single candidate was shown as a question, and the runner did not retain the intended SET operation. Its affirmative handler was tied to checkout, so follow-ups could fall through to a Groq tool loop with access to cart mutations. The pre-fix live tool trace also showed Groq requesting SET against the same dish with a tool-level budget cap. That cap could only tighten the existing account budget. The trace did not reproduce every model choice in the reported conversation, including the reported extra-unit ADD.
+
+The corrected live Chromium run logged in, obtained Royal Corner 4's Paneer Biryani (D0079) from the official catalog through Groq and MCP, and clicked its recommendation card. The table shows the subsequent browser transcript with ancillary wording omitted.
+
+| User message | Before, as reported in manual testing | After, verified in Chromium |
+| --- | --- | --- |
+| Make the item in my cart two servings. | “Which cart item did you mean: Paneer Biryani from Royal Corner 4?” | “This cart would cost ₹572.00, above the applicable ₹300.00 budget.” Genie requested approval for ₹572 and left the cart unchanged. |
+| yes | “There is no active order preview. Ask me to preview your cart first.” | “Approved ₹572 for this cart. It now has 2 × Paneer Biryani, subtotal ₹572.” |
+| go for it | “Adding two servings of Paneer Biryani would cost ₹858.” | “There is no pending cart change or active order preview to approve.” |
+| Make the item in my cart one servings. | Genie asked which item again. | “Your cart now has 1 × Paneer Biryani. Subtotal ₹286.” |
+| yeahh | Genie calculated ₹572. | “There is no pending cart change or active order preview to approve.” |
+| increase the budget and add it | Genie asked for the dish and quantity. | Genie proposed two servings for ₹572 and asked for temporary budget approval. |
+| increase it to 600 | Genie said the ₹300 budget could not be increased. | “Approved ₹600 for this cart. It now has 2 × Paneer Biryani, subtotal ₹572.” |
+
+The ₹600 allowance survived refresh. The preview displayed ₹572, and the order history remained empty until the separate Place order action. Checkout reset the cart budget to the ₹300 profile limit. In a new conversation, the shorter two-turn acceptance path also moved directly from one serving to two at ₹572 after “increase it to 600,” without creating another order.
+
+The generalized browser suite passed with live Groq `openai/gpt-oss-120b` while the configured `openai/gpt-oss-20b` model was rate-limited. It used the same application, official catalog, authenticated UI and real MCP transport. The earlier exact Paneer Biryani regression used the configured 20B model.
+
+| City | Official browser selections | Observed result |
+| --- | --- | --- |
+| Hyderabad | D0079 Paneer Biryani | “I'd prefer it with a total of three portions” returned “Your cart now has 3 × Paneer Biryani. Subtotal ₹858.” Setting it to three again kept that subtotal. A manual quantity change invalidated the subsequent ₹1,144 proposal, and “go ahead” asked for a fresh edit. |
+| Bengaluru | D0009 Rava Upma (Regular), D0153 Fruit Custard | “Make it two” and “sure” left both dishes untouched until “Rava Upma from Chaat Hub 1.” Genie set just that line to two for a ₹604 subtotal, then decremented it to one for ₹376. Authenticated browser requests for a peanut-listed dish and an egg dish each received HTTP 422 `UNSAFE_DISH`. |
+| Mumbai | D0336 Paneer Tikka Salad (Large), D0346 Millet Khichdi (Large) | “Yeahh” approved the ₹2,180 cart limit. The preview still gated Place order on the separate high-value checkbox. After checkout, a refresh and new chat, “Could you adjust the quantity of this to two servings?” set Millet Khichdi to two for ₹436. |

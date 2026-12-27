@@ -27,6 +27,12 @@ function distance(origin: Profile['location'], target: Restaurant['location']) {
   return 6371 * 2 * Math.asin(Math.sqrt(Math.min(1, factor)));
 }
 const includes = (value: string, term?: string) => !term || value.toLowerCase().includes(term.toLowerCase());
+const etaFromDistance = (prepMinutes: number, km: number) => prepMinutes + Math.ceil(5 + km * 3);
+
+export function estimateDeliveryMinutes(origin: Profile['location'], target: Restaurant['location'], prepMinutes: number) {
+  const km = distance(origin, target);
+  return km === null ? null : etaFromDistance(prepMinutes, km);
+}
 
 function summarize(dish: Dish, restaurant: Restaurant, km: number | null) {
   return {
@@ -34,7 +40,7 @@ function summarize(dish: Dish, restaurant: Restaurant, km: number | null) {
     jainVerified: dish.jainVerified, allergens: dish.allergens ?? [], spice: dish.spice,
     pricePaise: dish.pricePaise,
     dishRating: dish.rating ?? null, spiceLevel: dish.spiceLevel ?? null,
-    etaMinutes: km === null ? null : dish.prepMinutes + Math.ceil(5 + km * 3),
+    etaMinutes: km === null ? null : etaFromDistance(dish.prepMinutes, km),
     restaurantId: restaurant.id, restaurantName: restaurant.name, rating: restaurant.rating,
     city: restaurant.city, distanceKm: km === null ? null : Math.round(km * 100) / 100,
   };
@@ -52,7 +58,8 @@ export async function findMenu(account: AccountData, filters: z.infer<typeof sea
     .filter(row => row.open && (!city || row.city.toLowerCase() === city.toLowerCase()) && row.rating >= (filters.minRating ?? 0))
     .map(row => [row.id, row]));
   const dishes = await DishModel.find({ 'data.restaurantId': { $in: [...eligible.keys()] } }).lean();
-  const max = Math.min(paise(account.profile.budget), account.constraints.budgetPaise ?? Infinity, filters.maxPrice ? paise(filters.maxPrice) : Infinity);
+  const orderLimit = account.orderBudgetOverride?.limitPaise ?? account.cartBudget?.limitPaise ?? paise(account.profile.budget);
+  const max = Math.min(orderLimit, account.constraints.budgetPaise ?? Infinity, filters.maxPrice ? paise(filters.maxPrice) : Infinity);
   const diets = [account.profile.diet, ...account.constraints.diets];
   if (filters.diet) diets.push(filters.diet);
   const allergens = [...account.profile.allergens, ...account.constraints.allergens, ...filters.allergens ?? []];

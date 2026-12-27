@@ -2,8 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { ArrowRight, ArrowUp, Clock3, Flame, Leaf, LogOut, MapPin, MessageCircle, Package, Plus, Settings, Sparkles, Wallet } from 'lucide-react';
 import { api, chatStream } from './api.js';
-import { Auth, Brand, Cart, Notice, Orders, PreviewCard, ProfileForm } from './components.js';
-import type { Message, Order, Preview, Profile, Quote, Trace } from './types.js';
+import { Auth, Brand, Cart, Notice, Orders, ProfileForm } from './components.js';
+import { CheckoutDialog } from './CheckoutDialog.js';
+import { MarkdownMessage } from './MarkdownMessage.js';
+import { DishRecommendationCard } from './DishRecommendationCard.js';
+import { money, type DishRecommendation, type Message, type Order, type Preview, type Profile, type Quote, type Trace } from './types.js';
 import './styles.css';
 
 const prompts = [
@@ -31,7 +34,12 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
   const [profile, setProfile] = useState(initialProfile);
   const [cart, setCart] = useState<Quote | null>(null);
   const [orders, setOrders] = useState<Order[]>([]);
-  const [preview, setPreview] = useState<{ value: Preview; source: 'chat' | 'cart' } | null>(null);
+  const [preview, setPreview] = useState<Preview | null>(null);
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
+  const [checkoutError, setCheckoutError] = useState('');
+  const [placing, setPlacing] = useState(false);
+  const [completedOrder, setCompletedOrder] = useState<Order | null>(null);
+  const [trackedOrderId, setTrackedOrderId] = useState<string>();
   const [input, setInput] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -53,19 +61,26 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
     return () => clearInterval(timer);
   }, [page, token]);
   useEffect(() => {
-    if (history.messages.length && page === 'chat') end.current?.scrollIntoView({ block: 'nearest' });
+    const last = history.messages.at(-1);
+    if (!last || page !== 'chat') return;
+    const cards = last.recommendations?.length ? document.getElementById('recommendations-' + last.id) : null;
+    (cards ?? end.current)?.scrollIntoView({ block: cards ? 'start' : 'nearest' });
   }, [history.messages, page]);
 
-  async function action(run: () => Promise<void>) {
-    if (busy) return;
+  async function action(run: () => Promise<void>, showError = true) {
+    if (busy) return 'Wait for the current action to finish.';
     setBusy(true);
     setError('');
     try { await run(); }
-    catch (error) { setError(parseError(error)); }
+    catch (error) {
+      const message = parseError(error);
+      if (showError) setError(message);
+      return message;
+    }
     finally { setBusy(false); }
   }
 
-  async function send(message: string, approval?: { confirmationId: string; approvedAbove2000: boolean }) {
+  async function send(message: string, approval?: { confirmationId: string; approvedAbove2000: boolean }, checkoutRequest = false) {
     if (busy || !message.trim()) return;
     const controller = new AbortController();
     active.current = controller;
@@ -80,7 +95,14 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
     function updateReply(change: (item: Message) => Message) {
       setHistory(previous => ({ ...previous, messages: previous.messages.map(item => item.id === replyId ? change(item) : item) }));
     }
-    await action(async () => {
+    const replyError = (message: string) => updateReply(item => ({ ...item, error: message,
+      tools: item.tools.map(tool => tool.status === 'running' ? { ...tool, status: 'error' } : tool) }));
+    function failCheckout(message: string) {
+      setPreview(null);
+      setCheckoutError(message);
+    }
+    let placed = false;
+    const failure = await action(async () => {
       try {
         await chatStream(token, { conversationId: history.id, ...(approval ? { approval } : { message }) }, (event, value) => {
           if (event === 'delta') updateReply(item => ({ ...item, text: item.text + (value as { text: string }).text }));
@@ -94,31 +116,81 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
               return { ...item, tools };
             });
           }
-          if (event === 'preview') setPreview({ value: value as Preview, source: 'chat' });
-          if (event === 'order') setPreview(null);
-          if (event === 'error') setError((value as { message: string }).message);
+          if (event === 'preview') {
+            setPreview(value as Preview);
+            setCheckoutError('');
+            setCompletedOrder(null);
+            if (checkoutRequest) setCheckoutOpen(true);
+          }
+          if (event === 'recommendations') {
+            updateReply(item => ({ ...item, recommendations: (value as { items: DishRecommendation[] }).items }));
+          }
+          if (event === 'order') {
+            const order = value as Order;
+            placed = true;
+            setPreview(null);
+            setCart(null);
+            setOrders(previous => [order, ...previous.filter(item => item.id !== order.id)]);
+            setCompletedOrder(order);
+            setCheckoutOpen(true);
+          }
+          if (event === 'checkout_error' && checkoutRequest) failCheckout((value as { message: string }).message);
+          if (event === 'error') {
+            const message = (value as { message: string }).message;
+            replyError(message);
+            if (checkoutRequest && !placed) failCheckout(message);
+          }
+          if (event === 'done') updateReply(item => item.text.trim() || item.recommendations?.length || item.error ? item :
+            { ...item, error: 'Genie did not return a reply. Check your cart or Orders before sending the message again.' });
         }, controller.signal);
       } finally {
         active.current = null;
-        await Promise.all([reloadCart(), reloadOrders()]);
+        const refresh = await Promise.allSettled([reloadCart(), reloadOrders()]);
+        if (refresh.some(result => result.status === 'rejected')) setError('Could not refresh your cart or orders. Reload to check the latest state.');
       }
-    });
+    }, false);
+    if (failure) {
+      replyError(failure);
+      if (checkoutRequest && !placed) failCheckout(failure);
+    }
   }
 
   function navigate(next: Page) { setError(''); setPage(next); }
+  function addRecommendation(dish: DishRecommendation) {
+    return action(async () => {
+      const { diet, allergens } = dish.constraints;
+      const updated = await api<Quote>('/cart', token, 'POST', {
+        dishId: dish.dishId, operation: 'add', quantity: dish.quantity, diet, allergens,
+      });
+      setCart(updated);
+      setPreview(null);
+    }, false);
+  }
   function cartPreview() {
-    void action(async () => {
-      setPage('chat');
-      setPreview({ value: await api<Preview>('/orders/preview', token, 'POST', {}), source: 'cart' });
-    });
+    if (busy || !cart?.lines.length) return;
+    setCompletedOrder(null);
+    setCheckoutError('');
+    setCheckoutOpen(true);
+    void send('Preview my order.', undefined, true);
+  }
+  function closeCheckout() {
+    setCheckoutOpen(false);
+    setCheckoutError('');
+    setCompletedOrder(null);
+  }
+  function placeFromPreview(approvedAbove2000: boolean) {
+    if (!preview || busy) return;
+    setPlacing(true);
+    void send('Place order', { confirmationId: preview.id, approvedAbove2000 }, true).finally(() => setPlacing(false));
   }
 
   return <div className="app-shell">
     <aside className="sidebar">
       <button type="button" className="brand-button" onClick={() => navigate('chat')} aria-label="Twiggy Genie home"><Brand /></button>
-      <button className="new-chat" type="button" disabled={busy} onClick={() => {
+      <button className="new-chat" type="button" disabled={busy} onClick={() => { void action(async () => {
+        setCart(await api<Quote>('/cart/budget', token, 'DELETE'));
         setHistory({ id: crypto.randomUUID(), messages: [] }); setPreview(null); setInput(''); navigate('chat');
-      }}><Plus size={18} /> New conversation</button>
+      }); }}><Plus size={18} /> New conversation</button>
       <nav aria-label="Main navigation">{navigation.map(({ id, label, icon: Icon }) =>
         <button key={id} type="button" className={page === id ? 'selected' : ''} aria-current={page === id ? 'page' : undefined} onClick={() => navigate(id)}><Icon size={18} /><span>{label}</span></button>)}</nav>
       <div className="sidebar-bottom"><button className="location" onClick={() => navigate('profile')}><MapPin size={18} /><span><small>DELIVERY LOCATION</small>{profile?.city || 'Set your city'}</span></button>
@@ -144,18 +216,21 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
                   {item.tools.length > 0 && <details className="trace"><summary>Tool activity · {item.tools.length}</summary>
                     <ul>{item.tools.map((tool, i) => <li key={i}>{tool.label} <span>{tool.status}</span>{tool.status === 'error' && tool.data?.message && <small>{tool.data.message}</small>}</li>)}</ul>
                   </details>}
-                  {item.text && <p>{item.text}</p>}
-                  {!item.text && !item.tools.length && busy && index === history.messages.length - 1 && <p>Genie is thinking…</p>}
+                  {!!item.recommendations?.length && <div id={'recommendations-' + item.id} className="dish-recommendations" aria-label="Dish recommendations">
+                    {item.recommendations.map(dish => <DishRecommendationCard key={dish.dishId} dish={dish} disabled={busy}
+                      add={() => addRecommendation(dish)} />)}
+                  </div>}
+                  {item.text && (item.role === 'assistant'
+                    ? <MarkdownMessage text={item.text} recommendations={item.recommendations} /> : <p>{item.text}</p>)}
+                  {item.error && <Notice text={item.error} />}
+                  {item.role === 'assistant' && !item.text.trim() && !item.error && !item.recommendations?.length &&
+                    <p>{busy && index === history.messages.length - 1 ? 'Genie is thinking…' : 'No reply was saved. Check your cart or Orders before retrying.'}</p>}
                 </div>
               </div>)}</div>}
-            {preview && <PreviewCard key={preview.value.id} preview={preview.value} busy={busy} dismiss={() => setPreview(null)} confirm={approvedAbove2000 => {
-              const approval = { confirmationId: preview.value.id, approvedAbove2000 };
-              if (preview.source === 'chat') void send('Confirm this order', approval);
-              else void action(async () => {
-                await api<Order>('/orders', token, 'POST', approval);
-                setPreview(null); navigate('orders'); await Promise.all([reloadOrders(), reloadCart()]);
-              });
-            }} />}
+            {preview && !checkoutOpen && <section className="chat-preview-summary" aria-label="Payment preview ready">
+              <strong>Order preview · {money(preview.quote.totalPaise)}</strong>
+              <button type="button" className="primary" disabled={busy} onClick={() => setCheckoutOpen(true)}>Open checkout</button>
+            </section>}
             <div ref={end} />
           </div>
           <form className="composer" onSubmit={event => { event.preventDefault(); void send(input); }}>
@@ -168,10 +243,13 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
         {page === 'profile' && (profile ? <ProfileForm key={JSON.stringify(profile)} profile={profile} busy={busy} save={value => {
           void action(async () => { setProfile(await api<Profile>('/profile', token, 'PUT', value)); setPreview(null); navigate('chat'); });
         }} /> : <div className="panel settings" role="status">Loading your profile…</div>)}
-        {page === 'orders' && <Orders orders={orders} busy={busy} cancel={id => { void action(async () => {
+        {page === 'orders' && <Orders orders={orders} trackedOrderId={trackedOrderId} busy={busy} cancel={id => { void action(async () => {
           await api('/orders/' + id + '/cancel', token, 'POST'); await reloadOrders();
         }); }} />}
-        <Cart cart={cart} busy={busy} preview={cartPreview} clear={() => { void action(async () => {
+        <Cart cart={cart} busy={busy} preview={cartPreview} saveBudget={limitPaise => { void action(async () => {
+          setCart(await api<Quote>('/cart/budget', token, 'PUT', { limitPaise, conversationId: history.id }));
+          setPreview(null);
+        }); }} clear={() => { void action(async () => {
           setCart(await api<Quote>('/cart', token, 'DELETE')); setPreview(null);
         }); }} edit={(dishId, quantity) => { void action(async () => {
           setCart(await api<Quote>('/cart', token, 'POST', { dishId, ...(quantity ? { operation: 'set', quantity } : { operation: 'remove' }) }));
@@ -179,6 +257,9 @@ function Workspace({ token, initialProfile, signout }: { token: string; initialP
         }); }} />
       </div>
     </main>
+    {checkoutOpen && <CheckoutDialog preview={preview} order={completedOrder} error={checkoutError} busy={busy} placing={placing}
+      canReview={Boolean(cart?.lines.length)} close={closeCheckout} review={cartPreview} place={placeFromPreview}
+      track={order => { closeCheckout(); setTrackedOrderId(order.id); navigate('orders'); }} />}
   </div>;
 }
 

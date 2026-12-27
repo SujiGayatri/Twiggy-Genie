@@ -1,9 +1,9 @@
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { z } from 'zod';
 import { AppError } from '../errors.js';
-import { checkout, edit, id, preview, search } from '../validators/input.js';
+import { checkout, edit, id, preview, profile, search } from '../validators/input.js';
 import { findMenu } from '../services/catalog.js';
-import { cancelOrder, editCart, loadAccount, placeOrder, previewOrder, quote, trackOrder } from '../services/commerce.js';
+import { cancelOrder, editCart, loadAccount, placeOrder, previewOrder, trackOrder, viewCart } from '../services/commerce.js';
 
 const item = z.object({
   dishId: z.string(), name: z.string(), cuisine: z.string(), kind: z.string(),
@@ -13,15 +13,21 @@ const item = z.object({
   restaurantName: z.string(), rating: z.number(), city: z.string(), distanceKm: z.number().nullable(),
 });
 export const menuResult = z.object({ items: z.array(item) });
-const summary = z.object({
+export const cartSummary = z.object({
   lines: z.array(z.object({
     dishId: z.string(), quantity: z.number(), name: z.string(), restaurantId: z.string(), unitPaise: z.number(),
   })),
   totalPaise: z.number(), budgetPaise: z.number(), requiresAdditionalApproval: z.boolean(),
+  orderBudget: z.object({ limitPaise: z.number(), approvedAt: z.number(), dishId: id.optional() }).optional(),
 });
-export const previewResult = z.object({ id, expiresAt: z.number(), quote: summary });
+export const cartResult = cartSummary.extend({ restaurantNames: z.record(z.string()), cartVersion: z.number().int() });
+export const previewResult = z.object({
+  id, expiresAt: z.number(), cartVersion: z.number().int(), quote: cartSummary,
+  delivery: z.object({ address: z.string(), city: z.string(), etaMinutes: z.number().nullable() }),
+  validation: z.object({ diets: z.array(profile.shape.diet), allergens: z.array(z.string()) }),
+});
 const order = z.object({
-  id: z.string(), quote: summary, createdAt: z.number(), status: z.string(),
+  id: z.string(), quote: cartSummary, createdAt: z.number(), status: z.string(),
   timeline: z.array(z.object({ at: z.number(), status: z.string() })),
 });
 const noArgs = z.object({}).strict();
@@ -59,10 +65,10 @@ export function makeServer(userId: string) {
     async (args, user) => ({ items: await findMenu(user, args) }));
   register('get_menu', 'List eligible menu items for a restaurant ID. Optional filters match restaurant search.', search.extend({ restaurantId: id }), menuResult,
     async ({ restaurantId, ...args }, user) => ({ items: await findMenu(user, args, restaurantId) }));
-  register('add_to_cart', 'Edit an authenticated cart. add increments quantity (default one), set replaces quantity, remove deletes the line. Optional diet, allergens and maxBudget only narrow eligibility.', edit, summary,
+  register('add_to_cart', 'Edit an authenticated cart. Use add only for extra servings, set for the new total, and remove for deleting the line. expectedQuantity guards edits based on a cart read. Optional diet, allergens and maxBudget only narrow eligibility.', edit, cartSummary,
     (args, user) => editCart(user, args));
-  register('view_cart', 'Return current cart and server-calculated prices in paise.', noArgs, summary,
-    (_args, user) => quote(user, user.cart, undefined, false));
+  register('view_cart', 'Return current cart, exact dish and restaurant identities, and server-calculated prices in paise.', noArgs, cartResult,
+    (_args, user) => viewCart(user));
   register('preview_order', 'Validate cart and issue one expiring confirmation for the exact quoted prices and quantities. Display the quote before placing.', preview,
     previewResult, (args, user) => previewOrder(user, args));
   register('place_order', 'Place only after approval of a displayed preview. Provide its confirmation ID and, for totals above ₹2,000, explicit additional approval.', checkout, order,

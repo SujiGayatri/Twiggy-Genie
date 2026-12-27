@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { ArrowRight, Check, ChefHat, CircleAlert, Clock3, Minus, Package, Plus, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
-import { money, type Order, type Preview, type Profile, type Quote } from './types.js';
+import { ArrowRight, Check, ChefHat, CircleAlert, Minus, Package, Plus, ShoppingBag, Sparkles, Trash2 } from 'lucide-react';
+import { money, type Order, type Profile, type Quote } from './types.js';
 
 export function Brand() {
   return <div className="brand"><span className="brand-icon"><ChefHat size={22} /></span><span>Twiggy<span className="brand-accent">Genie</span><small>AI FOOD CONCIERGE</small></span></div>;
@@ -12,43 +12,48 @@ export function Notice({ text }: { text: string }) {
   return <p className="notice" role="alert"><CircleAlert size={16} />{text}</p>;
 }
 
-export function Cart({ cart, busy, edit, clear, preview }: {
+function CartBudget({ limit, busy, save }: { limit: number; busy: boolean; save: (limitPaise: number) => void }) {
+  const [amount, setAmount] = useState(String(limit / 100));
+  const paise = Math.round(Number(amount) * 100);
+  return <form className="cart-budget" onSubmit={event => {
+    event.preventDefault();
+    if (!busy && paise >= 1 && paise <= 100_000_000 && paise !== limit) save(paise);
+  }}>
+    <label htmlFor="cart-budget">Current order budget (₹)</label>
+    <div>
+      <input id="cart-budget" type="number" min="0.01" max="1000000" step="0.01" value={amount} required
+        disabled={busy} onChange={event => setAmount(event.target.value)} />
+      <button className="secondary" type="submit" disabled={busy || !(paise >= 1 && paise <= 100_000_000) || paise === limit}>Save budget</button>
+    </div>
+  </form>;
+}
+
+export function Cart({ cart, busy, edit, clear, preview, saveBudget }: {
   cart: Quote | null; busy: boolean; edit: (id: string, quantity: number) => void; clear: () => void; preview: () => void;
+  saveBudget: (limitPaise: number) => void;
 }) {
   const count = cart?.lines.reduce((total, line) => total + line.quantity, 0) ?? 0;
+  const remaining = cart ? cart.budgetPaise - cart.totalPaise : 0;
   return <aside className="cart panel" aria-label="Cart">
     <div className="panel-heading"><div className="heading-with-icon"><ShoppingBag size={20} /><h2>Your cart</h2></div><span className="count">{count}</span></div>
     {cart?.lines.length ? <ul className="cart-items">{cart.lines.map(line => <li key={line.dishId}>
-      <div><strong>{line.name}</strong><small>{money(line.unitPaise)} each</small></div>
+      <div><strong>{line.name}</strong><small>{money(line.unitPaise)} each{line.quantity > 1 && ' · ' + money(line.unitPaise * line.quantity) + ' total'}</small></div>
       <div className="quantity">
         <button type="button" disabled={busy} onClick={() => edit(line.dishId, line.quantity - 1)} aria-label={'Decrease ' + line.name}><Minus size={14} /></button>
         <span>{line.quantity}</span>
         <button type="button" disabled={busy || line.quantity >= 30} onClick={() => edit(line.dishId, line.quantity + 1)} aria-label={'Increase ' + line.name}><Plus size={14} /></button>
+        <button type="button" disabled={busy} onClick={() => edit(line.dishId, 0)} aria-label={'Remove ' + line.name} title="Remove item"><Trash2 size={14} /></button>
       </div>
     </li>)}</ul> : <Empty icon={<ShoppingBag size={25} />} title="Your cart is empty" text="Ask Genie to add something you’d like to try." />}
     <div className="cart-total"><span>Subtotal</span><strong>{money(cart?.totalPaise ?? 0)}</strong></div>
-    <button className="primary checkout" type="button" disabled={busy || !count} onClick={preview}>Review order <ArrowRight size={16} /></button>
-    {Boolean(count) && <button className="quiet clear" type="button" disabled={busy} onClick={clear}><Trash2 size={14} /> Clear cart</button>}
+    {cart && <CartBudget key={cart.budgetPaise} limit={cart.budgetPaise} busy={busy} save={saveBudget} />}
+    {cart && <p className="cart-budget-status" role="status">{remaining < 0
+      ? money(-remaining) + ' over budget. Change the budget or remove items to review.'
+      : money(remaining) + ' remaining of ' + money(cart.budgetPaise)}</p>}
+    <button className="primary checkout" type="button" disabled={busy || !count || remaining < 0} onClick={preview}>Review order <ArrowRight size={16} /></button>
+    {Boolean(count || cart?.orderBudget) && <button className="quiet clear" type="button" disabled={busy} onClick={clear}><Trash2 size={14} /> Clear cart</button>}
     <p className="cart-foot"><Check size={14} /> You’ll approve the total before ordering.</p>
   </aside>;
-}
-
-export function PreviewCard({ preview, busy, confirm, dismiss }: {
-  preview: Preview; busy: boolean; confirm: (additional: boolean) => void; dismiss: () => void;
-}) {
-  const [additional, setAdditional] = useState(false);
-  return <section className="preview-card" aria-label="Order preview">
-    <h3><ShoppingBag size={18} /> Review your order</h3>
-    <ul>{preview.quote.lines.map(line => <li key={line.dishId}><span>{line.quantity} × {line.name}</span><strong>{money(line.unitPaise * line.quantity)}</strong></li>)}</ul>
-    <div className="cart-total"><span>Total</span><strong>{money(preview.quote.totalPaise)}</strong></div>
-    <small><Clock3 size={14} /> Confirm by {new Date(preview.expiresAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</small>
-    {preview.quote.requiresAdditionalApproval && <label className="checkbox">
-      <input type="checkbox" checked={additional} onChange={event => setAdditional(event.target.checked)} />
-      I explicitly approve this total above ₹2,000.
-    </label>}
-    <div className="actions"><button className="primary" disabled={busy || preview.quote.requiresAdditionalApproval && !additional} onClick={() => confirm(additional)}>Confirm order</button>
-      <button className="secondary" disabled={busy} onClick={dismiss}>Dismiss</button></div>
-  </section>;
 }
 
 export function ProfileForm({ profile, busy, save }: { profile: Profile; busy: boolean; save: (profile: Profile) => void }) {
@@ -83,11 +88,13 @@ export function ProfileForm({ profile, busy, save }: { profile: Profile; busy: b
 }
 
 const displayStatus = (status: string) => status.toLowerCase().replaceAll('_', ' ').replace(/^./, letter => letter.toUpperCase());
-export function Orders({ orders, busy, cancel }: { orders: Order[]; busy: boolean; cancel: (id: string) => void }) {
+export function Orders({ orders, trackedOrderId, busy, cancel }: { orders: Order[]; trackedOrderId?: string; busy: boolean; cancel: (id: string) => void }) {
   return <section className="settings panel"><h1>Your orders</h1><p>Follow your delivery and see previous orders.</p>
-    {orders.length ? <div className="orders">{orders.map(order => <article className="order-card" key={order.id}>
+    {orders.length ? <div className="orders">{orders.map(order => <article className="order-card" key={order.id}
+      aria-current={order.id === trackedOrderId ? 'true' : undefined}>
       <div className="order-top"><h2>{order.quote.lines.map(line => line.name).join(', ')}</h2><span>{displayStatus(order.status)}</span></div>
       <p>{new Date(order.createdAt).toLocaleString()} · {money(order.quote.totalPaise)}</p>
+      {order.id === trackedOrderId && <p>Order ID {order.id}</p>}
       <ol className="timeline">{order.timeline.map(step => <li key={step.status}><Check size={14} />{displayStatus(step.status)}<time>{new Date(step.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</time></li>)}</ol>
       {['PLACED', 'ACCEPTED', 'PREPARING'].includes(order.status) && <button className="secondary" disabled={busy} onClick={() => cancel(order.id)}>Cancel order</button>}
     </article>)}</div> : <Empty icon={<Package size={26} />} title="No orders yet" text="Your orders will appear here after you confirm checkout." />}

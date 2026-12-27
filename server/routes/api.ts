@@ -6,7 +6,7 @@ import { chat } from '../controllers/chat.js';
 import { authenticate } from '../middleware/auth.js';
 import { evaluationToken, login, signup } from '../services/auth.js';
 import { findMenu } from '../services/catalog.js';
-import { cancelOrder, clearCart, describeOrder, editCart, loadAccount, placeOrder, previewOrder, quote, trackOrder, updateProfile } from '../services/commerce.js';
+import { cancelOrder, clearCart, describeOrder, editCart, loadAccount, placeOrder, previewOrder, quote, resetEmptyOrderBudget, setOrderBudget, trackOrder, updateProfile } from '../services/commerce.js';
 import { checkout, credentials, edit, evaluation, id, preview, profile, search } from '../validators/input.js';
 
 export function api(options: AppOptions) {
@@ -29,6 +29,14 @@ export function api(options: AppOptions) {
     res.json(await quote(account, account.cart, undefined, false));
   });
   router.post('/cart', async (req, res) => res.json(await editCart(await loadAccount(res.locals.userId), edit.parse(req.body))));
+  router.put('/cart/budget', async (req, res) => {
+    const { limitPaise, conversationId } = z.object({ limitPaise: z.number().int().min(1).max(100_000_000), conversationId: z.string().uuid() }).strict().parse(req.body);
+    res.json(await setOrderBudget(await loadAccount(res.locals.userId), limitPaise, conversationId));
+  });
+  router.delete('/cart/budget', async (_req, res) => {
+    const account = await resetEmptyOrderBudget(await loadAccount(res.locals.userId));
+    res.json(await quote(account, account.cart, undefined, false));
+  });
   router.delete('/cart', async (_req, res) => res.json(await clearCart(await loadAccount(res.locals.userId))));
   router.post('/orders/preview', async (req, res) => res.json(await previewOrder(await loadAccount(res.locals.userId), preview.parse(req.body ?? {}))));
   router.post('/orders', async (req, res) => res.status(201).json(await placeOrder(await loadAccount(res.locals.userId), checkout.parse(req.body))));

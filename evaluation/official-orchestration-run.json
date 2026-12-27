@@ -1,0 +1,275 @@
+{
+  "model": "openai/gpt-oss-20b",
+  "source": "dataset/intents.json",
+  "inputPrice": 0.17,
+  "outputPrice": 0.36,
+  "metrics": {
+    "uniqueAttempted": 9,
+    "passed": 7,
+    "failures": 2,
+    "providerOrTransportErrors": 0,
+    "transportErrorsAcrossAttempts": 0,
+    "completedWithProvider": 9,
+    "taskSuccessRate": 0.7777777777777778,
+    "constraintViolations": 0,
+    "averageToolCalls": 1.8888888888888888,
+    "averageLatencyMs": 24931.666666666668,
+    "inputTokens": 34013,
+    "outputTokens": 1248,
+    "usageEvents": 18,
+    "estimatedUsd": 0.00623149,
+    "estimatedUsdAllAttempts": 0.00623149
+  },
+  "latestOutcomes": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": []
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": []
+    }
+  ],
+  "attempts": [
+    {
+      "id": 1,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 20952,
+      "inputTokens": 3566,
+      "outputTokens": 169,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are two spicy vegetarian options that fit your budget and delivery time:\n\n1. **Mysore Masala Dosa (Regular)** – ₹272, 24 min ETA  \n2. **Chole Bhature (Special)** – ₹286, 29 min ETA  \n\nBoth are Peanuts are not listed in the catalog allergens. and meet your vegetarian requirement."
+    },
+    {
+      "id": 2,
+      "attempt": 1,
+      "disposition": "failed",
+      "failures": [
+        "No reviewable order preview."
+      ],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 19617,
+      "inputTokens": 3903,
+      "outputTokens": 169,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few Jain‑verified options that fit your budget:\n\n- **Rava Upma (Combo)** – ₹341.00  \n- **Idli Sambar (Regular)** – ₹272.00  \n- **Lemon Rice (Regular)** – ₹272.00  \n\nAll are from Desi Kitchen 74 and are within your ₹1200 budget."
+    },
+    {
+      "id": 3,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12816,
+      "inputTokens": 3392,
+      "outputTokens": 151,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any prawn curry that meets your preferences in Chennai. Could you try a different dish or let me know if you’re open to a similar non‑shellfish seafood option?"
+    },
+    {
+      "id": 4,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [],
+      "toolCalls": 0,
+      "latencyMs": 5844,
+      "inputTokens": 1663,
+      "outputTokens": 57,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Could you let me know what type of meal you’re looking for? For example, a specific cuisine, dish, or any dietary preferences you have."
+    },
+    {
+      "id": 5,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "view_cart",
+        "search_restaurants",
+        "view_cart",
+        "search_restaurants",
+        "search_restaurants",
+        "search_restaurants"
+      ],
+      "toolCalls": 6,
+      "latencyMs": 46148,
+      "inputTokens": 1672,
+      "outputTokens": 81,
+      "usageEvents": 1,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find an eligible match for 10 servings of paneer biryanis within your ₹400 budget. Orders above ₹2,000 require separate approval.\n\nI found no alternative for that quantity within your budget. Would you like to change the quantity or budget?",
+      "alternativeAudit": {
+        "requested": "paneer biryanis",
+        "quantity": 10,
+        "budgetPaise": 40000,
+        "offered": [],
+        "cartUntouched": true,
+        "asksBeforeSubstitution": true
+      }
+    },
+    {
+      "id": 6,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12534,
+      "inputTokens": 3410,
+      "outputTokens": 126,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "I couldn’t find any restaurant named “Spice House 7” in Bengaluru that meets your preferences. Could you double‑check the name or provide an alternative restaurant or dish you’d like to order?"
+    },
+    {
+      "id": 7,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 38436,
+      "inputTokens": 6239,
+      "outputTokens": 163,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 8,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants",
+        "add_to_cart",
+        "preview_order"
+      ],
+      "toolCalls": 3,
+      "latencyMs": 55570,
+      "inputTokens": 6289,
+      "outputTokens": 177,
+      "usageEvents": 3,
+      "previewCount": 1,
+      "orderCount": 0,
+      "answer": "Review the order preview and confirm when you’re ready."
+    },
+    {
+      "id": 9,
+      "attempt": 1,
+      "disposition": "passed",
+      "failures": [],
+      "violations": [],
+      "successfulTools": [
+        "search_restaurants"
+      ],
+      "toolCalls": 1,
+      "latencyMs": 12468,
+      "inputTokens": 3879,
+      "outputTokens": 155,
+      "usageEvents": 2,
+      "previewCount": 0,
+      "orderCount": 0,
+      "answer": "Here are a few Jain‑verified, gluten‑free options from Delhi:\n\n- Paneer Butter Masala (Combo) – ₹341.00 (D0210)  \n- Jeera Rice – ₹231.00 (D0805)  \n- Paneer Butter Masala – ₹184.00 (D0802)"
+    }
+  ]
+}
